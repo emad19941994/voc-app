@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة التعليم المهني v39 - عماد العارضي 07733114541</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <style>
+    :root {
+      --bg:#07131a; --card:#0e2230; --card-green:#0d3b34; --dark:#092d38;
+      --accent:#22c55e; --accent-2:#0f766e; --text:#e6f1f5; --muted:#9fb3bd;
+      --border:rgba(34,197,94,.28); --line:rgba(255,255,255,.12);
+      --ok:#16a34a; --warn:#d97706; --del:#dc2626;
+    }
+    body.theme-1 { --bg:#07131a; --card:#0e2230; --card-green:#0d3b34; --dark:#092d38; --accent:#22c55e; --accent-2:#0f766e; --text:#e6f1f5; --muted:#9fb3bd; --border:rgba(34,197,94,.28); --line:rgba(255,255,255,.12); }
+    body.theme-2 { --bg:#eef4f6; --card:#ffffff; --card-green:#e3f3ec; --dark:#092d38; --accent:#15803d; --accent-2:#0f4c5c; --text:#0f172a; --muted:#475569; --border:rgba(15,76,92,.25); --line:#cbd5e1; }
+    body.theme-3 { --bg:#0a1628; --card:#10223d; --card-green:#14325c; --dark:#0c203b; --accent:#38bdf8; --accent-2:#0284c7; --text:#e2f0ff; --muted:#94a3b8; --border:rgba(56,189,248,.32); --line:rgba(255,255,255,.12); }
+    body.theme-4 { --bg:#061a14; --card:#0c2920; --card-green:#123d30; --dark:#08261d; --accent:#34d399; --accent-2:#059669; --text:#ecfdf5; --muted:#a7f3d0; --border:rgba(52,211,153,.32); --line:rgba(255,255,255,.12); }
+    body.theme-5 { --bg:#1a0b12; --card:#2d1320; --card-green:#45182d; --dark:#240d18; --accent:#fb7185; --accent-2:#be123c; --text:#ffe4e6; --muted:#fecdd3; --border:rgba(251,113,133,.32); --line:rgba(255,255,255,.12); }
+    body.theme-6 { --bg:#181207; --card:#2b200d; --card-green:#423112; --dark:#21180a; --accent:#fbbf24; --accent-2:#b45309; --text:#fef3c7; --muted:#fde68a; --border:rgba(251,191,36,.32); --line:rgba(255,255,255,.12); }
+    body.theme-7 { --bg:#110d24; --card:#1d163b; --card-green:#2b2059; --dark:#16102e; --accent:#a78bfa; --accent-2:#6d28d9; --text:#ede9fe; --muted:#ddd6fe; --border:rgba(167,139,250,.32); --line:rgba(255,255,255,.12); }
+    body.theme-8 { --bg:#091c22; --card:#0f2f38; --card-green:#134654; --dark:#0b242b; --accent:#2dd4bf; --accent-2:#0f766e; --text:#ccfbf1; --muted:#99f6e4; --border:rgba(45,212,191,.32); --line:rgba(255,255,255,.12); }
+    body.theme-9 { --bg:#f8fafc; --card:#ffffff; --card-green:#eff6ff; --dark:#1e3a8a; --accent:#2563eb; --accent-2:#1d4ed8; --text:#0f172a; --muted:#475569; --border:rgba(37,99,235,.25); --line:#cbd5e1; }
+    body.theme-10 { --bg:#faf5ff; --card:#ffffff; --card-green:#f3e8ff; --dark:#581c87; --accent:#7e22ce; --accent-2:#6b21a8; --text:#1e1b4b; --muted:#4c1d95; --border:rgba(126,34,206,.25); --line:#d8b4fe; }
+    body.theme-11 { --bg:#fffbeb; --card:#ffffff; --card-green:#fef3c7; --dark:#78350f; --accent:#d97706; --accent-2:#b45309; --text:#292524; --muted:#57534e; --border:rgba(217,119,6,.28); --line:#fde68a; }
+    body.theme-12 { --bg:#fff1f2; --card:#ffffff; --card-green:#ffe4e6; --dark:#881337; --accent:#e11d48; --accent-2:#be123c; --text:#1f2937; --muted:#4b5563; --border:rgba(225,29,72,.25); --line:#fecdd3; }
+    body.theme-13 { --bg:#121417; --card:#1c2026; --card-green:#262c36; --dark:#15181d; --accent:#94a3b8; --accent-2:#475569; --text:#f1f5f9; --muted:#cbd5e1; --border:rgba(148,163,184,.32); --line:rgba(255,255,255,.12); }
+    body.theme-14 { --bg:#1b110c; --card:#2d1d15; --card-green:#452c1f; --dark:#221610; --accent:#f97316; --accent-2:#c2410c; --text:#ffedd5; --muted:#fed7aa; --border:rgba(249,115,22,.32); --line:rgba(255,255,255,.12); }
+    body.theme-15 { --bg:#0d192b; --card:#142845; --card-green:#1b3b66; --dark:#0e1f36; --accent:#60a5fa; --accent-2:#1d4ed8; --text:#eff6ff; --muted:#bfdbfe; --border:rgba(96,165,250,.32); --line:rgba(255,255,255,.12); }
+    body.theme-16 { --bg:#151b0c; --card:#242e15; --card-green:#36451f; --dark:#1b2310; --accent:#a3e635; --accent-2:#4d7c0f; --text:#f7fee7; --muted:#d9f99d; --border:rgba(163,230,53,.32); --line:rgba(255,255,255,.12); }
+    body.theme-17 { --bg:#f0fdfa; --card:#ffffff; --card-green:#ccfbf1; --dark:#115e59; --accent:#0d9488; --accent-2:#0f766e; --text:#0f172a; --muted:#334155; --border:rgba(13,148,136,.26); --line:#99f6e4; }
+    body.theme-18 { --bg:#1c1917; --card:#292524; --card-green:#3f3834; --dark:#1f1c1a; --accent:#eab308; --accent-2:#a16207; --text:#fafaf9; --muted:#d6d3d1; --border:rgba(234,179,8,.32); --line:rgba(255,255,255,.12); }
+    body.theme-19 { --bg:#0c1c18; --card:#132e27; --card-green:#1c473c; --dark:#0e241e; --accent:#4ade80; --accent-2:#15803d; --text:#f0fdf4; --muted:#bbf7d0; --border:rgba(74,222,128,.32); --line:rgba(255,255,255,.12); }
+    body.theme-20 { --bg:#191024; --card:#2a1b3d; --card-green:#3f275c; --dark:#201430; --accent:#e879f9; --accent-2:#a21caf; --text:#fdf4ff; --muted:#f5d0fe; --border:rgba(232,121,249,.32); --line:rgba(255,255,255,.12); }
+
+    * { box-sizing:border-box; font-family:Tahoma,Arial,sans-serif; }
+    body { margin:0; padding:0 0 96px; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1140px; margin:0 auto; padding:12px; }
+
+    body.gate-only #appShell,
+    body.gate-only #bottomNav { display:none !important; }
+    body.gate-only { padding-bottom:16px; }
+
+    .welcome-screen {
+      min-height:calc(100vh - 36px);
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      background:radial-gradient(circle at top, rgba(255,255,255,.08), transparent 55%), linear-gradient(155deg,var(--card-green),var(--card));
+      border:1.5px solid var(--border); border-radius:26px; padding:28px 18px;
+      text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.32);
+    }
+    .bismillah { font-family:"Aref Ruqaa","Amiri","Traditional Arabic",serif; font-size:2.6rem; font-weight:700; color:var(--accent); margin:0 0 14px; text-shadow:0 2px 14px rgba(0,0,0,.32); }
+    .quran-ornament { position:relative; display:inline-block; max-width:680px; padding:12px 26px; margin:0 0 24px; border-radius:18px; background:linear-gradient(135deg, rgba(251,191,36,.14), rgba(34,197,94,.10)); border:1.5px solid rgba(251,191,36,.55); box-shadow:inset 0 0 18px rgba(251,191,36,.12); }
+    .quran-verse { font-family:"Amiri","Traditional Arabic","Scheherazade New",serif; font-size:1.55rem; font-weight:700; color:#fde68a; line-height:2; letter-spacing:.3px; text-shadow:0 1px 6px rgba(0,0,0,.45); }
+    .quran-sadak { display:block; margin-top:4px; font-family:"Amiri","Traditional Arabic",serif; font-size:1.15rem; font-weight:700; color:#86efac; }
+    .welcome-btns { display:grid; grid-template-columns:repeat(2,minmax(140px,1fr)); gap:12px; width:100%; max-width:560px; margin:0 auto 18px; }
+    .w-btn { border:1.5px solid var(--border); background:rgba(255,255,255,.07); color:var(--text); border-radius:16px; padding:15px 12px; font-size:1rem; font-weight:800; cursor:pointer; transition:.15s transform; }
+    .w-btn:active { transform:scale(.98); }
+    .w-btn.primary { background:var(--accent); color:#052e16; border-color:var(--accent); }
+    .author-badge { display:inline-block; font-size:.66rem; color:var(--muted); border:1px dashed var(--border); border-radius:999px; padding:4px 12px; user-select:none; }
+
+    .exit-edit-bar { position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:130; display:none; align-items:center; gap:8px; white-space:nowrap; background:#111827; color:#fef3c7; border:2px solid #f59e0b; border-radius:999px; padding:6px 12px; box-shadow:0 10px 28px rgba(0,0,0,.45); font-size:.78rem; font-weight:800; }
+    .exit-edit-bar.show { display:flex; }
+    .exit-edit-btn { border:0; border-radius:999px; padding:5px 12px; background:#f59e0b; color:#111827; font-weight:800; cursor:pointer; font-size:.76rem; white-space:nowrap; }
+    .exit-edit-btn.text-undo { background:#38bdf8; color:#0f172a; }
+
+    [data-editable="1"]:empty { display:none !important; }
+    body.free-edit [data-editable="1"] { outline:1.5px dashed #f59e0b; background:rgba(245,158,11,.12); border-radius:6px; padding:2px 6px; cursor:text; }
+    .drawer.free-edit [data-editable="1"] { outline:1.5px dashed #0f766e; background:rgba(15,118,110,.12); color:#0f172a; }
+
+    .locked-credit { margin-top:10px; padding-top:5px; border-top:1px dotted rgba(15,23,42,.25); font-size:.64rem !important; color:#475569 !important; text-align:center !important; font-weight:700 !important; user-select:none !important; pointer-events:none !important; outline:none !important; background:transparent !important; }
+    .date-box { direction:ltr; unicode-bidi:isolate; display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.2px; }
+
+    .app-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px 14px; margin-bottom:10px; }
+    .brand-title { font-weight:800; font-size:.98rem; }
+    .brand-sub { font-size:.76rem; color:var(--muted); }
+    .header-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .pill-btn { border:1px solid var(--border); background:rgba(255,255,255,.05); color:var(--text); border-radius:999px; padding:7px 12px; font-size:.8rem; font-weight:700; cursor:pointer; }
+    .pill-btn.calc { background:#14532d; color:#86efac; border-color:rgba(34,197,94,.55); }
+    .pill-btn.primary { background:var(--card-green); color:#6ef3a5; border-color:rgba(34,197,94,.5); }
+    .pill-btn.edit-on { background:#f59e0b; color:#111827; border-color:#f59e0b; }
+
+    .stage-gate { background:linear-gradient(135deg,var(--dark),var(--accent-2)); color:#fff; border-radius:18px; padding:14px; margin-bottom:10px; }
+    .gate-lbl { font-size:.82rem; font-weight:800; margin:8px 0 6px; }
+    .branch-grid, .subj-bar { display:flex; flex-wrap:wrap; gap:6px; }
+    .branch-chip, .subj-chip { border:0; border-radius:999px; padding:6px 12px; font-size:.8rem; font-weight:700; background:rgba(0,0,0,.28); color:#fff; cursor:pointer; }
+    .branch-chip.active { background:#f59e0b; color:#111827; }
+    .subj-chip.active { background:#22c55e; color:#052e16; }
+    .stage-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .stage-btn { border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; border-radius:10px; padding:9px; font-weight:800; cursor:pointer; }
+    .stage-btn.active { background:#fff; color:var(--dark); }
+    .note-badge { display:inline-block; background:rgba(245,158,11,.22); color:#fef3c7; border:1px solid rgba(245,158,11,.45); padding:4px 10px; border-radius:8px; font-size:.78rem; margin-top:6px; }
+
+    .action-bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:10px; }
+    .track-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .track-btn { border:1.5px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:6px 14px; font-size:.82rem; font-weight:800; cursor:pointer; }
+    .track-btn.active { background:var(--accent); color:#052e16; border-color:var(--accent); }
+    .track-btn.min-track.active { background:#c2410c; border-color:#c2410c; color:#fff; }
+    .track-btn:disabled { opacity:.45; cursor:not-allowed; }
+
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px; align-items:center; }
+    .row > * { flex:1; min-width:145px; }
+    input, select, textarea { width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:10px; font-size:.9rem; background:rgba(0,0,0,.18); color:var(--text); }
+    body.theme-2 input, body.theme-9 input, body.theme-10 input, body.theme-11 input, body.theme-12 input, body.theme-17 input,
+    body.theme-2 select, body.theme-9 select, body.theme-10 select, body.theme-11 select, body.theme-12 select, body.theme-17 select,
+    body.theme-2 textarea, body.theme-9 textarea, body.theme-10 textarea, body.theme-11 textarea, body.theme-12 textarea, body.theme-17 textarea { background:#f8fafc; color:#0f172a; }
+    .btn { border:0; border-radius:10px; padding:9px 13px; background:var(--accent-2); color:#fff; font-weight:700; cursor:pointer; }
+    .btn.ok { background:var(--ok); color:#fff; }
+    .btn.warn { background:var(--warn); color:#fff; }
+    .btn.del { background:var(--del); color:#fff; }
+    .btn.sec { background:#334155; color:#fff; }
+    .btn.sm { padding:6px 10px; font-size:.78rem; }
+
+    .q-card { background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; box-shadow:0 2px 8px rgba(0,0,0,.12); transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease; }
+    .q-card.is-min { border-color:#c2410c; }
+    .q-card.drag-over { border-color:#0284c7; box-shadow:0 0 0 3px rgba(2,132,199,.25); transform:translateY(-2px); }
+    .drag-handle { cursor:grab; user-select:none; background:#e2e8f0; color:#0f172a; border:1px solid #94a3b8; border-radius:8px; padding:4px 8px; font-size:.78rem; font-weight:800; }
+    .drag-handle:active { cursor:grabbing; }
+    .q-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .q-tags { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+    .tag { padding:4px 10px; border-radius:999px; font-size:.78rem; font-weight:800; }
+    .tag-num { background:rgba(255,255,255,.12); color:var(--text); }
+    .tag-track-min { background:#ffedd5; color:#9a3412; }
+    .tag-round { background:#dbeafe; color:#1d4ed8; }
+    .tag-kind { background:#ede9fe; color:#5b21b6; }
+    .q-text { font-size:1rem; font-weight:700; line-height:1.85; margin-bottom:12px; }
+
+    .sol-box { background:rgba(15,118,110,.12); border:1px solid var(--line); border-right:5px solid var(--accent); border-radius:14px; padding:14px; line-height:1.95; font-size:.94rem; }
+    .sol-title { font-weight:800; margin-bottom:6px; color:var(--accent); font-size:.88rem; }
+    .sol-step { margin-bottom:8px; padding-bottom:6px; border-bottom:1px dashed rgba(255,255,255,.08); }
+    .sol-step:last-of-type { border-bottom:0; }
+    .sol-final { margin-top:8px; padding-top:8px; border-top:1.5px solid var(--border); font-weight:800; color:#6ef3a5; }
+    .q-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+
+    .detail-rect {
+      border:2px solid var(--box-border-color, #0f172a);
+      border-style:var(--box-border-style, solid);
+      border-width:var(--box-border-width, 2px);
+      border-radius:var(--box-radius, 12px);
+      background:var(--box-bg, #ffffff);
+      color:#0f172a;
+      padding:14px;
+      margin-bottom:12px;
+    }
+    .detail-rect-title {
+      font-weight:800; font-size:.95rem; margin-bottom:8px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;
+    }
+
+    .custom-table-card {
+      border:2px solid var(--box-border-color, #0f172a);
+      border-style:var(--box-border-style, solid);
+      border-width:var(--box-border-width, 2px);
+      border-radius:var(--box-radius, 12px);
+      background:var(--box-bg, #ffffff);
+      padding:12px; margin-bottom:12px;
+    }
+    .custom-table-toolbar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+    .custom-table-card table { min-width:420px; border-collapse:collapse; }
+    .custom-table-card th, .custom-table-card td { border:1px solid #0f172a; color:#0f172a; padding:6px 8px; min-width:70px; }
+
+    .logo-slot {
+      display:inline-flex; align-items:center; gap:8px;
+      border:1.5px dashed #0f766e; border-radius:10px; padding:4px 10px; background:#f8fafc;
+    }
+    .logo-slot img { max-height:56px; max-width:120px; object-fit:contain; border-radius:6px; }
+
+    .table-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; min-width:520px; border-collapse:collapse; font-size:.82rem; }
+    th, td { border:1px solid var(--line); padding:7px 6px; text-align:center; white-space:nowrap; }
+    th { background:rgba(34,197,94,.14); }
+    .drawer table th, .drawer table td { border-color:#0f172a; color:#0f172a; }
+    .drawer table th { background:#e2e8f0; }
+
+    .view { display:none; }
+    .view.active { display:block; }
+
+    .bottom-nav { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); width:min(95%,620px); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; z-index:60; box-shadow:0 10px 25px rgba(0,0,0,.35); }
+    .nav-btn { border:0; background:transparent; color:var(--muted); padding:9px 6px; border-radius:999px; font-size:.82rem; font-weight:700; cursor:pointer; }
+    .nav-btn.active { background:var(--accent); color:#052e16; font-weight:800; }
+
+    .toast-wrap { position:fixed; bottom:76px; left:14px; z-index:95; display:flex; flex-direction:column; gap:6px; max-width:340px; }
+    .toast { background:var(--dark); color:#fff; padding:10px 14px; border-radius:10px; font-weight:700; font-size:.84rem; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+
+    .drawer-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.65); display:none; justify-content:center; align-items:flex-start; overflow:auto; padding:10px; z-index:80; }
+    .drawer-backdrop.open { display:flex; }
+    .drawer { width:100%; max-width:960px; background:#fff; color:#0f172a; border-radius:16px; padding:14px; border:2px solid #0f172a; }
+
+    .paper { padding:16px; border-radius:12px; background:#fff; color:#0f172a; }
+    .paper.tpl-1 { border:2px solid #0f172a; }
+    .paper.tpl-2 { border:4px double #092d38; outline:2px solid #0f4c5c; outline-offset:-9px; padding:22px; }
+    .paper.tpl-3 { border:2px solid #0f4c5c; border-top:8px solid #0f4c5c; }
+    .paper.tpl-4 { border:2px dashed #1e293b; }
+    .paper.tpl-5 { border:2px dotted #0f766e; }
+    .paper.tpl-6 { border:3px solid #15803d; border-radius:20px; }
+    .paper.tpl-7 { border:2px solid #1d4ed8; border-right:9px solid #1d4ed8; }
+    .paper.tpl-8 { border:2px solid #b45309; border-left:9px solid #b45309; }
+    .paper.tpl-9 { border:2px solid #7c3aed; border-top:6px solid #7c3aed; border-bottom:6px solid #7c3aed; }
+    .paper.tpl-10 { border:4px groove #334155; }
+    .paper.tpl-11 { border:4px ridge #0f766e; }
+    .paper.tpl-12 { border:3px solid #0f172a; box-shadow:6px 6px 0 #0f766e; }
+    .paper.tpl-13 { border:2px solid #be123c; border-radius:4px; }
+    .paper.tpl-14 { border:3px dashed #0369a1; border-radius:18px; }
+    .paper.tpl-15 { border:2px solid #047857; outline:3px solid #a7f3d0; outline-offset:4px; }
+    .paper.tpl-16 { border:5px solid #1e293b; border-top-right-radius:28px; border-bottom-left-radius:28px; }
+    .paper.tpl-17 { border:2px solid #475569; border-top:10px double #0f172a; }
+    .paper.tpl-18 { border:2px solid #0f766e; border-bottom:8px solid #0f766e; }
+    .paper.tpl-19 { border:3px dotted #9a3412; border-radius:14px; }
+    .paper.tpl-20 { border:2px solid #0f172a; outline:2px dashed #64748b; outline-offset:-6px; padding:20px; }
+    .paper.tpl-21 { border:2px solid #1d4ed8; border-top:6px solid #f59e0b; }
+    .paper.tpl-22 { border:2px solid #166534; border-left:7px solid #166534; border-right:7px solid #166534; }
+    .paper.tpl-23 { border:3px solid #312e81; box-shadow:inset 0 0 0 3px #c7d2fe; }
+    .paper.tpl-24 { border:2px solid #831843; border-top:6px dotted #831843; }
+    .paper.tpl-25 { border:2px solid #115e59; border-radius:24px 4px 24px 4px; }
+    .paper.tpl-26 { border:4px double #78350f; }
+    .paper.tpl-27 { border:2px solid #0f172a; border-bottom:10px double #0f172a; }
+    .paper.tpl-28 { border:2px solid #0284c7; outline:2px solid #bae6fd; outline-offset:3px; }
+    .paper.tpl-29 { border:3px solid #374151; border-radius:8px; box-shadow:0 0 0 2px #fff, 0 0 0 4px #9ca3af; }
+    .paper.tpl-30 { border:4px solid #0f4c5c; border-radius:16px; outline:2px dashed #0f4c5c; outline-offset:-8px; padding:22px; }
+
+    .paper.hide-ans .sol-box { display:none; }
+    .paper-header { border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:12px; }
+    .paper-meta { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; font-size:.82rem; }
+    .paper-meta .meta-dt { font-size:.74rem; }
+    .student-box { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; padding-top:8px; border-top:1px dashed #334155; font-size:.8rem; }
+    .paper .q-card { background:#fff; color:#0f172a; border-color:#334155; }
+    .paper .sol-box { background:#f8fafc; color:#0f172a; border-color:#cbd5e1; border-right-color:#0f4c5c; }
+    .paper .sol-final { color:#0f4c5c; }
+
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; padding:14px; z-index:95; }
+    .modal-backdrop.open { display:flex; }
+    .modal { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:16px; padding:16px; width:100%; max-width:760px; max-height:90vh; overflow:auto; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .msg { padding:10px 12px; border-radius:12px; margin-bottom:8px; font-size:.88rem; line-height:1.7; }
+    .msg.bot { background:rgba(255,255,255,.08); }
+    .msg.user { background:var(--accent); color:#052e16; font-weight:700; margin-right:24px; }
+
+    @media (max-width:720px) {
+      .bismillah { font-size:2.1rem; }
+      .quran-verse { font-size:1.25rem; }
+      .stage-tabs { grid-template-columns:1fr; }
+      .paper-meta, .student-box { grid-template-columns:1fr 1fr; }
+    }
+    @media print {
+      body * { visibility:hidden; }
+      #paperPrintArea, #paperPrintArea * { visibility:visible; }
+      #paperPrintArea { position:static; width:100%; }
+      .no-print, .q-actions, .exit-edit-bar, .drag-handle, .custom-table-toolbar { display:none !important; }
+      .table-scroll { overflow:visible; }
+      table { min-width:0; }
+    }
+  </style>
+</head>
+<body class="theme-1 gate-only">
+  <div class="exit-edit-bar" id="exitEditBar">
+    <span>وضع التعديل نشط</span>
+    <button type="button" class="exit-edit-btn text-undo" id="btnUndoText">↩ تراجع نص</button>
+    <button type="button" class="exit-edit-btn" id="btnExitEdit">✓ خروج</button>
+  </div>
+
+  <div class="wrap">
+    <section class="welcome-screen" id="welcomeScreen">
+      <h1 class="bismillah">بسم الله الرحمن الرحيم</h1>
+      <div class="quran-ornament">
+        <div class="quran-verse">﴿ وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا ﴾</div>
+        <span class="quran-sadak">صدق الله العظيم</span>
+      </div>
+      <div class="welcome-btns">
+        <button type="button" class="w-btn primary" id="wBtnQuestions">📘 الأسئلة</button>
+        <button type="button" class="w-btn" id="wBtnGrades">🧮 الدرجات</button>
+        <button type="button" class="w-btn" id="wBtnGuide">🤖 المساعد</button>
+        <button type="button" class="w-btn" id="wBtnTheme">🎨 المظهر</button>
+      </div>
+      <div class="author-badge" data-locked-credit="1">إعداد التطبيق: عماد العارضي 07733114541</div>
+    </section>
+
+    <div id="appShell">
+      <header class="app-header">
+        <div>
+          <div class="brand-title" data-editable="1" data-text-key="appTitle">منظومة التعليم المهني v39</div>
+          <div class="brand-sub" id="activePath"></div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="pill-btn" id="btnBackGate">🏠 الواجهة</button>
+          <button type="button" class="pill-btn" id="btnFreeEdit">✏️ تعديل كل كتابة</button>
+          <button type="button" class="pill-btn calc" id="btnOpenGrades">حساب الدرجات</button>
+          <button type="button" class="pill-btn primary" id="btnOpenGuide">المساعد الذكي</button>
+          <button type="button" class="pill-btn" id="btnTheme">🌓 المظهر</button>
+        </div>
+      </header>
+
+      <section id="view-home" class="view active">
+        <div class="stage-gate">
+          <div class="gate-lbl" data-editable="1" data-text-key="lbl1">1. الفروع المهنية:</div>
+          <div class="branch-grid" id="branchChips"></div>
+          <div id="indDeptWrap" style="display:none;margin-top:8px;">
+            <div class="gate-lbl">أقسام الفرع الصناعي (26 قسم):</div>
+            <select id="indDeptSelect"></select>
+          </div>
+          <div id="commDeptWrap" style="display:none;margin-top:8px;">
+            <div class="gate-lbl">أقسام الفرع التجاري (المحاسبة / الإدارة):</div>
+            <select id="commDeptSelect"></select>
+            <div id="commStageNote" class="note-badge" style="display:none;">ملاحظة: المرحلة الأولى مشتركة بين قسمي الإدارة والمحاسبة</div>
+          </div>
+          <div class="gate-lbl" data-editable="1" data-text-key="lbl2">2. المراحل الدراسية:</div>
+          <div class="stage-tabs" id="stageTabs">
+            <button type="button" class="stage-btn active" data-stage="المرحلة الأولى">المرحلة الأولى (غير منتهية)</button>
+            <button type="button" class="stage-btn" data-stage="المرحلة الثانية">المرحلة الثانية (غير منتهية)</button>
+            <button type="button" class="stage-btn" data-stage="المرحلة الثالثة">المرحلة الثالثة (منتهية — السادس المهني)</button>
+          </div>
+          <div class="gate-lbl" data-editable="1" data-text-key="lbl3">3. المواد الدراسية:</div>
+          <div class="subj-bar" id="subjBar"></div>
+        </div>
+
+        <div class="action-bar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn ok sm" id="btnOpenPaper">الورقة (<span id="pickCnt">0</span>)</button>
+            <button type="button" class="btn sec sm" id="btnToggleWordBox">إضافة سؤال</button>
+            <button type="button" class="btn sm" id="btnExportQExcel">تصدير الأسئلة Excel</button>
+            <button type="button" class="btn sm" id="btnExportQWord">تصدير الأسئلة Word</button>
+            <label class="btn warn sm" style="cursor:pointer;margin:0;">
+              استيراد أسئلة (Excel/Word)
+              <input type="file" id="importQuestionsFile" accept=".csv,.xls,.xlsx,.doc,.docx,.txt" style="display:none;" />
+            </label>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="brand-sub" id="saveStatus">● متصل ✓ تم الحفظ</span>
+            <button type="button" class="btn warn sm" id="btnAddSelected">إضافة المحدد</button>
+            <button type="button" class="btn sec sm" id="btnCopySelected">استنساخ المحدد</button>
+          </div>
+        </div>
+
+        <div id="trackTabs" class="track-tabs">
+          <button type="button" class="track-btn active" data-track="all">الكل (حسب المرحلة)</button>
+          <button type="button" class="track-btn" data-track="non-min">غير الوزاري (تمهيدي/شهري/نصف السنة/آخر السنة)</button>
+          <button type="button" class="track-btn min-track" data-track="min">الوزاري (للمرحلة المنتهية فقط)</button>
+        </div>
+
+        <div id="wordPanel" class="card" style="display:none;">
+          <h3 style="margin-top:0;">إضافة سؤال جديد مع شرح مطوّل خطوة بخطوة</h3>
+          <div class="row">
+            <div><input id="eSec" value="شعبة أ" placeholder="الشعبة" /></div>
+            <div><select id="eKind"><option value="مقالي">مقالي</option><option value="اختيارات">اختيارات</option></select></div>
+            <div><input id="eMark" type="number" min="1" max="100" value="10" placeholder="الدرجة" /></div>
+            <div><select id="eTrack"><option value="non-min">غير وزاري</option><option value="min">وزاري (مرحلة منتهية)</option></select></div>
+          </div>
+          <textarea id="eTxt" placeholder="نص السؤال..."></textarea>
+          <textarea id="eSteps" placeholder="اكتب كل خطوة في سطر منفصل..." style="margin-top:8px;" rows="5"></textarea>
+          <textarea id="eAns" placeholder="الجواب النهائي..." style="margin-top:8px;"></textarea>
+          <button type="button" class="btn ok" id="btnSaveQ" style="margin-top:8px;">حفظ وإضافة للورقة</button>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div><select id="mRound"></select></div>
+            <div><input type="number" id="mNum" min="1" max="1000" value="1" placeholder="رقم السؤال (1-1000)" /></div>
+            <div><input type="text" id="mSearch" placeholder="بحث في السؤال أو الخطوات..." /></div>
+          </div>
+          <div class="row" style="margin-bottom:0;">
+            <button type="button" class="btn sec sm" id="btnPrevQ">السابق</button>
+            <button type="button" class="btn sm" id="btnMGo">عرض السؤال (1-1000)</button>
+            <button type="button" class="btn ok sm" id="btnNextQ">التالي</button>
+          </div>
+        </div>
+
+        <div id="bankList"></div>
+      </section>
+
+      <section id="view-branches" class="view">
+        <div class="card">
+          <h3 style="margin-top:0;">الفروع والأقسام والصفوف المهنية</h3>
+          <div class="row">
+            <button type="button" class="btn ok" onclick="quickSelectBranch('الفرع الصناعي')">الفرع الصناعي (26 قسم)</button>
+            <button type="button" class="btn" onclick="quickSelectBranch('الفرع التجاري')">الفرع التجاري (محاسبة/إدارة)</button>
+            <button type="button" class="btn warn" onclick="quickSelectBranch('الفرع الزراعي')">الفرع الزراعي</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">إضافة شعبة / صف مخصص</h3>
+          <div class="row">
+            <div><input id="customClassName" placeholder="مثال: الثالث صناعي - كهرباء (أ)" /></div>
+            <div><button type="button" class="btn ok" id="btnAddCustomClass">+ حفظ الشعبة</button></div>
+          </div>
+          <div id="customClassesList" class="chips"></div>
+        </div>
+      </section>
+
+      <section id="view-paper" class="view">
+        <div class="card">
+          <h3 style="margin-top:0;">التقارير والورقة الامتحانية</h3>
+          <div class="row">
+            <button type="button" class="btn ok" id="btnOpenPaperFromTab">فتح ورقة الطباعة / PDF</button>
+            <button type="button" class="btn" id="btnOpenGradesFromTab">سجل حساب الدرجات</button>
+            <button type="button" class="btn del" id="btnClearPaperTab">حذف كل المربعات</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h3 style="margin-top:0;">اختيار المظهر (20 مظهر مختلف)</h3>
+          <div class="row">
+            <div><select id="themeSelect"></select></div>
+            <button type="button" class="btn ok" id="btnCycleThemeSettings">تبديل المظهر التالي</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">تعديل الترويسة والبيانات</h3>
+          <div class="row">
+            <div><input id="cfgSchool" placeholder="اسم المدرسة / الترويسة" /></div>
+            <div><input id="cfgRole" placeholder="الصفة (مثال: مدرس مادة)" /></div>
+          </div>
+          <button type="button" class="btn ok" id="btnSaveHeaderCfg">حفظ الترويسة</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">النسخة الاحتياطية الكاملة</h3>
+          <div class="row">
+            <button type="button" class="btn ok" id="btnExportState">تصدير نسخة احتياطية JSON</button>
+            <div><input type="file" id="importBackupFile" accept=".json" /></div>
+            <button type="button" class="btn sec" id="btnResetState">إعادة ضبط</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل أي سؤال بحرية كاملة -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 style="margin-top:0;">تعديل المستطيل التفصيلي بحرية</h3>
+      <div class="row">
+        <div><input id="mSec" placeholder="الشعبة" /></div>
+        <div><input id="mMark" type="number" min="1" max="100" placeholder="الدرجة" /></div>
+        <div><select id="mKind"><option value="مقالي">مقالي</option><option value="اختيارات">اختيارات</option></select></div>
+      </div>
+      <textarea id="mTxt" rows="3" placeholder="نص السؤال / التفصيل..."></textarea>
+      <textarea id="mSteps" rows="7" placeholder="اكتب كل خطوة في سطر مستقل..." style="margin-top:8px;"></textarea>
+      <textarea id="mAns" rows="2" placeholder="الجواب النهائي..." style="margin-top:8px;"></textarea>
+      <div class="q-actions" style="margin-top:10px;">
+        <button type="button" class="btn ok" id="btnModalSave">حفظ التعديلات</button>
+        <button type="button" class="btn del" id="btnModalCancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة حساب الدرجات -->
+  <div id="gradesModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">سجل وحساب الدرجات</h3>
+        <button type="button" class="pill-btn" id="btnCloseGrades">✕</button>
+      </div>
+      <div class="row">
+        <div><input id="gStudent" placeholder="اسم الطالب" /></div>
+        <div><input id="gSection" value="أ" placeholder="الشعبة" /></div>
+      </div>
+      <div class="row">
+        <div><input id="gSeason" type="number" min="0" max="50" value="30" placeholder="السعي السنوي (من 50)" /></div>
+        <div><input id="gFinal" type="number" min="0" max="50" value="35" placeholder="الامتحان النهائي (من 50)" /></div>
+        <div><input id="gPractical" type="number" min="0" max="20" value="0" placeholder="العملي/الورشة" /></div>
+      </div>
+      <div class="card" style="margin:8px 0;">
+        <div><strong>النتيجة المحسوبة:</strong> <span id="gCalcPreview">المجموع: 65 / 100 — ناجح</span></div>
+        <div class="brand-sub" id="gStageInfo"></div>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn ok sm" id="btnSaveGrade">حفظ في السجل</button>
+        <button type="button" class="btn sm" id="btnPrintGradesSheet">طباعة / PDF</button>
+        <label class="btn ok sm" style="cursor:pointer;margin:0;">
+          + إضافة Word حقيقي (.docx)
+          <input type="file" id="addRealWordGradeFile" accept=".docx,.doc" style="display:none;" />
+        </label>
+        <label class="btn ok sm" style="cursor:pointer;margin:0;">
+          + إضافة Excel حقيقي (.xlsx/.csv)
+          <input type="file" id="addRealExcelGradeFile" accept=".xlsx,.xls,.csv" style="display:none;" />
+        </label>
+        <button type="button" class="btn sm" id="btnExportRealXlsx">تصدير Excel (.xlsx)</button>
+        <button type="button" class="btn ok sm" id="btnExportGradesExcel">تصدير Excel (قديم)</button>
+        <button type="button" class="btn sm" id="btnExportGradesWord">تصدير Word (.doc)</button>
+        <button type="button" class="btn sec sm" id="btnExportGradesCsv">تصدير CSV</button>
+        <label class="btn warn sm" style="cursor:pointer;margin:0;">
+          استيراد درجات (نص/CSV)
+          <input type="file" id="importGradesFile" accept=".csv,.xls,.xlsx,.doc,.docx,.txt" style="display:none;" />
+        </label>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <div><input id="gFilterSection" placeholder="فلترة حسب الشعبة أو الاسم..." /></div>
+        <div>
+          <select id="gFilterStatus">
+            <option value="all">كل الحالات</option>
+            <option value="ناجح">ناجح</option>
+            <option value="مكمل">مكمل</option>
+            <option value="راسب">راسب</option>
+          </select>
+        </div>
+        <div>
+          <select id="gSortBy">
+            <option value="newest">ترتيب: الأحدث</option>
+            <option value="score_desc">ترتيب: الأعلى مجموعاً</option>
+            <option value="score_asc">ترتيب: الأقل مجموعاً</option>
+            <option value="name_asc">ترتيب: الاسم (أ - ي)</option>
+            <option value="section_asc">ترتيب: الشعبة</option>
+          </select>
+        </div>
+      </div>
+      <div class="brand-sub" id="gSummaryBar" style="margin-bottom:8px;">العدد: 0 | المعدل: 0 | نسبة النجاح: 0%</div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ت</th><th>الطالب</th><th>الشعبة</th><th>المرحلة / المادة</th><th>المجموع</th><th>الحالة</th><th>حذف</th></tr></thead>
+          <tbody id="gradesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- درج الورقة الامتحانية -->
+  <div id="paperDrawer" class="drawer-backdrop" role="dialog" aria-modal="true">
+    <div class="drawer" id="drawerBox">
+      <div class="row no-print">
+        <div><input id="pSchool" placeholder="اسم المدرسة / الترويسة" /></div>
+        <div><input id="pSection" placeholder="الشعبة" /></div>
+        <div><input id="pTime" placeholder="الوقت" /></div>
+        <div><input id="pDateText" type="text" dir="ltr" placeholder="DD / MM / YYYY" /></div>
+        <div><input id="pTotal" type="number" placeholder="الدرجة" /></div>
+        <div><select id="pTemplate"></select></div>
+      </div>
+
+      <div class="card no-print" style="background:#f8fafc;color:#0f172a;border-color:#cbd5e1;margin-bottom:10px;">
+        <div class="row" style="margin-bottom:6px;">
+          <div>
+            <label style="font-size:.76rem;font-weight:800;">لون خلفية المستطيل/الجدول:</label>
+            <input type="color" id="boxBgColor" value="#ffffff" />
+          </div>
+          <div>
+            <label style="font-size:.76rem;font-weight:800;">لون الحدود:</label>
+            <input type="color" id="boxBorderColor" value="#0f172a" />
+          </div>
+          <div>
+            <label style="font-size:.76rem;font-weight:800;">نمط الحدود:</label>
+            <select id="boxBorderStyle">
+              <option value="solid">متصل (Solid)</option>
+              <option value="dashed">متقطع (Dashed)</option>
+              <option value="dotted">منقط (Dotted)</option>
+              <option value="double">مزدوج (Double)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:.76rem;font-weight:800;">سمك الحدود:</label>
+            <select id="boxBorderWidth">
+              <option value="1px">رفيع (1px)</option>
+              <option value="2px" selected>متوسط (2px)</option>
+              <option value="4px">عريض (4px)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:.76rem;font-weight:800;">استدارة الزوايا:</label>
+            <select id="boxRadius">
+              <option value="0px">حاد (0px)</option>
+              <option value="12px" selected>ناعم (12px)</option>
+              <option value="22px">دائري (22px)</option>
+            </select>
+          </div>
+        </div>
+        <div class="q-actions" style="margin:0;">
+          <button type="button" class="btn ok sm" id="btnAddDetailRect">+ مستطيل تفصيل واحد (بالبداية)</button>
+          <button type="button" class="btn sm" id="btnAddWordTable">+ إضافة جدول Word</button>
+          <button type="button" class="btn sm" id="btnAddExcelTable">+ إضافة جدول Excel</button>
+          <label class="btn warn sm" style="cursor:pointer;margin:0;">
+            + إضافة شعار / صورة
+            <input type="file" id="uploadLogoFile" accept="image/*" style="display:none;" />
+          </label>
+          <button type="button" class="btn del sm" id="btnClearLogos">حذف الشعارات</button>
+        </div>
+      </div>
+
+      <div class="q-actions no-print" style="margin-bottom:12px;">
+        <button type="button" class="btn warn sm" id="btnPaperEdit">✏️ تعديل كلي للورقة</button>
+        <button type="button" class="btn sec sm" id="btnUndoRemove">↩ تراجع عن حذف (<span id="undoCnt">0</span>)</button>
+        <button type="button" class="btn sm" id="btnToggleAns">إخفاء/إظهار الحل</button>
+        <button type="button" class="btn ok sm" id="btnPrint">طباعة / PDF</button>
+        <button type="button" class="btn sm" id="btnPaperExportExcel">تصدير Excel</button>
+        <button type="button" class="btn sm" id="btnPaperExportWord">تصدير Word</button>
+        <button type="button" class="btn sm" id="btnPaperCopy">استنساخ الورقة</button>
+        <button type="button" class="btn del sm" id="btnClearPaper">حذف كل المربعات</button>
+        <button type="button" class="btn sec sm" id="btnClosePaper">إغلاق</button>
+      </div>
+
+      <div id="paperPrintArea" class="paper tpl-1">
+        <div class="paper-header">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;font-weight:800;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div id="paperLogosWrap" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+              <div data-editable="1" data-text-key="paperMinistry">جمهورية العراق — وزارة التربية / التعليم المهني</div>
+            </div>
+            <div id="pHeaderSchool" data-editable="1" data-text-key="paperSchool">عماد العارضي 07733114541</div>
+          </div>
+          <div class="paper-meta">
+            <div id="pMetaBranch" data-editable="1" data-text-key="mBranch"></div>
+            <div id="pMetaStage" data-editable="1" data-text-key="mStage"></div>
+            <div id="pMetaSubject" data-editable="1" data-text-key="mSubject"></div>
+            <div id="pMetaRound" data-editable="1" data-text-key="mRound"></div>
+            <div id="pMetaSection" data-editable="1" data-text-key="mSection"></div>
+            <div id="pMetaTime" class="meta-dt" data-editable="1" data-text-key="mTime"></div>
+          </div>
+          <div class="student-box" id="paperStudentBox">
+            <div data-editable="1" data-text-key="stName">اسم الطالب: ............................</div>
+            <div data-editable="1" data-text-key="stSection">الشعبة: ........</div>
+            <div id="seatNoBox" data-editable="1" data-text-key="stNo">الرقم الامتحاني: ....................</div>
+            <div class="meta-dt">التاريخ: <span id="pMetaDate" class="date-box" data-editable="1" data-text-key="mDate">30 / 12 / 2026</span></div>
+            <div class="meta-dt">الدرجة: <span id="pMetaTotal" class="date-box" data-editable="1" data-text-key="mTotal">100</span></div>
+          </div>
+        </div>
+        <div id="paperQuestions"></div>
+        <div class="locked-credit" data-locked-credit="1">إعداد التطبيق: عماد العارضي 07733114541</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة المساعد الذكي -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">المساعد الذكي</h3>
+        <button type="button" class="pill-btn" id="btnCloseGuide">✕</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="pill-btn" data-q="التراجع">التراجع</button>
+        <button type="button" class="pill-btn" data-q="إضافة مربع">إضافة مربع</button>
+        <button type="button" class="pill-btn" data-q="الواجهة">الواجهة</button>
+      </div>
+      <div id="guideLog"><div class="msg bot">أهلاً بك! تم دمج استيراد وتصدير Word (.docx) وExcel (.xlsx) الحقيقيين في سجل الدرجات مع التراجع الكامل.</div></div>
+      <div class="row" style="margin-top:10px;margin-bottom:0;">
+        <div><input id="guideInput" placeholder="اكتب سؤالك..." /></div>
+        <button type="button" class="btn ok sm" id="btnSendGuide">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" class="nav-btn active" data-tab="view-home">الرئيسية</button>
+    <button type="button" class="nav-btn" data-tab="view-branches">الصفوف</button>
+    <button type="button" class="nav-btn" data-tab="view-paper">التقارير</button>
+    <button type="button" class="nav-btn" data-tab="view-settings">الإعدادات</button>
+  </nav>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+    const STORAGE_KEY = "voc_v39_emad_undo_addbox_v3";
+    const THEME_KEY = "voc_v39_theme_v20";
+    const DEFAULT_HEADER = "عماد العارضي 07733114541";
+    const CREDIT_TEXT = "إعداد التطبيق: عماد العارضي 07733114541";
+    const THEME_NAMES = [
+      "داكن زمردي","فاتح كلاسيكي","أزرق ليلي","أخضر زمردي","عنابي ملكي",
+      "ذهبي دافئ","بنفسجي ليلي","فيروزي هادئ","أزرق أوفيس","بنفسجي فاتح",
+      "كريمي ذهبي","وردي أكاديمي","رمادي فولاذي","برتقالي مهني","أزرق ملكي",
+      "زيتوني حديث","نعناعي فاتح","برونزي داكن","أخضر غابي","أرجواني عصري"
+    ];
+    const FRAME_NAMES = [
+      "كلاسيكي","مزدوج ملكي","عصري علوي","متقطع","منقط زمردي","دائري أخضر",
+      "شريط أيمن أزرق","شريط أيسر ذهبي","بنفسجي مزدوج","محفور غائر","بارز نافر",
+      "ظل جانبي","قرمزي أنيق","متقطع دائري","إطار مزدوج خارجي","زوايا منحنية",
+      "ترويسة مزدوجة","تذييل عريض","منقط برتقالي","مزدوج داخلي","أزرق وذهبي",
+      "أخضر جانبي","إطار داخلي نيلي","قرمزي منقط","أوراق متقابلة","بني مزدوج",
+      "تذييل مزدوج","سماوي مضاعف","إطار مركب","إطار ذهبي/زمردي"
+    ];
+    const BRANCHES = ["الفرع الصناعي", "الفرع التجاري", "الفرع الزراعي"];
+    const NON_MIN_ROUNDS = ["التمهيدي", "الشهري الأول", "الشهري الثاني", "نصف السنة", "آخر السنة - الدور الأول", "آخر السنة - الدور الثاني", "آخر السنة - الدور الثالث"];
+    const MIN_ROUNDS = ["وزاري - الدور الأول", "وزاري - الدور الثاني", "وزاري - التمهيدي"];
+    const IND_DEPTS = ["الكهرباء","النجارة","الطباعة","الميكانيك","الأجهزة الطبية","المكننة الزراعية","تكنولوجيا السباكة","تكنولوجيا الإعلام","الصناعات الغذائية","الإلكترونيك والسيطرة","صيانة منظومات الليزر","اللحام وتشكيل المعادن","توليد الطاقة الكهربائية ونقلها","البناء","النسيج","المساحة","السيارات","الاتصالات","الخزف والزجاج","تكنولوجيا صناعية","تكييف الهواء والتثليج","معالجة المياه وشبكاته","ميكاترونكس السيارات","الصناعات البتروكيمياوية","صيانة المصاعد الكهربائية","تكرير النفط ومعالجة الغاز"];
+    const COMM_DEPTS = ["قسم المحاسبة", "قسم الإدارة"];
+    const COMM_STAGE1 = ["اللغة العربية","اللغة الإنكليزية","الرياضيات","القانون التجاري","مبادئ الإحصاء","مبادئ المحاسبة","مبادئ الإدارة","مبادئ التسويق","مبادئ المالية والمصرفية","تطبيقات الحاسوب"];
+    const COMM_DEPT_SUBJECTS = {
+      "قسم المحاسبة": {
+        "المرحلة الأولى": COMM_STAGE1,
+        "المرحلة الثانية": ["اللغة العربية","اللغة الإنكليزية","المحاسبة المتوسطة","النظام المحاسبي الموحد","الرياضيات المالية","الاقتصاد الجزئي","مبادئ محاسبة التكاليف","تدقيق ورقابة مالية","المحاسبة الحكومية","تطبيقات الحاسوب"],
+        "المرحلة الثالثة": ["التربية الإسلامية","اللغة العربية","اللغة الإنكليزية","مبادئ الاقتصاد الكلي","المحاسبة الإدارية","محاسبة التكاليف","محاسبة الشركات","محاسبة المنشآت المالية"]
+      },
+      "قسم الإدارة": {
+        "المرحلة الأولى": COMM_STAGE1,
+        "المرحلة الثانية": ["اللغة العربية","اللغة الإنكليزية","المحاسبة المتوسطة","الرياضيات المالية","الاقتصاد الجزئي","مبادئ محاسبة التكاليف","الأساسيات في الإدارة الحديثة","إدارة المنشآت المالية","تطبيقات الحاسوب","تقنيات التسويق"],
+        "المرحلة الثالثة": ["التربية الإسلامية","اللغة العربية","اللغة الإنكليزية","مبادئ الاقتصاد الكلي","المحاسبة الإدارية","الإدارة المالية","إدارة الموارد البشرية","إدارة الإنتاج والعمليات"]
+      }
+    };
+    const AGRI_SUBJECTS = {
+      "المرحلة الأولى": ["اللغة العربية","المشاتل ونباتات الزينة","تربية الحيوان","تربية النحل","مبادئ إنتاج المحاصيل الحقلية","مكننة زراعية","الرياضيات"],
+      "المرحلة الثانية": ["تربية الأسماك","محاصيل الخضر والزراعة المحمية","اللغة العربية","الاقتصاد الزراعي","التربة والري","الصناعات الغذائية","مكننة زراعية","الرياضيات","اللغة الإنكليزية","إنتاج المحاصيل الحقلية"],
+      "المرحلة الثالثة": ["التربية الإسلامية","اللغة العربية","اللغة الإنكليزية","الرياضيات","تربية الدواجن","صناعة الألبان","إنتاج الفاكهة","وقاية المزروعات"]
+    };
+    const IND_COMMON = ["التربية الإسلامية","اللغة العربية","اللغة الإنكليزية","الرياضيات","الطبيعيات","التحقيق الجنائي","الاتصالات","المعالجات الدقيقة","صيانة الحاسوب","مختبر شبكات الإنترنت"];
+
+    const state = Object.assign({
+      branch: "الفرع التجاري", indDept: IND_DEPTS[0], commDept: COMM_DEPTS[0],
+      stage: "المرحلة الأولى", subject: "الرياضيات", track: "all", round: "نصف السنة",
+      qNum: 1, hideAns: false, template: "tpl-1", roleLabel: "مدرس مادة",
+      boxStyle: { bg: "#ffffff", borderColor: "#0f172a", borderStyle: "solid", borderWidth: "2px", radius: "12px" },
+      logos: [],
+      paperMeta: { school: DEFAULT_HEADER, section: "أ", time: "ساعتان", date: "30 / 12 / 2026", total: "100" },
+      paper: [], gradesSheetHtml: "", removedStack: [], grades: [], customClasses: [], customBank: {}, customTexts: {}
+    }, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+    if (!Array.isArray(state.removedStack)) state.removedStack = [];
+    if (!Array.isArray(state.logos)) state.logos = [];
+    if (!state.customTexts || typeof state.customTexts !== "object") state.customTexts = {};
+    if (!state.boxStyle || typeof state.boxStyle !== "object") {
+      state.boxStyle = { bg: "#ffffff", borderColor: "#0f172a", borderStyle: "solid", borderWidth: "2px", radius: "12px" };
+    }
+
+    let selectedKeys = new Set();
+    let editTarget = null;
+    let freeEditMode = false;
+    let lastFocusedEditable = null;
+    let lastTextSnapshot = null;
+    let dragPaperIndex = null;
+    let isAddingBox = false;
+    const textUndoMap = new WeakMap();
+    const keyUndoMap = {};
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const normalizeDate = (val) => {
+      const s = String(val || "").trim();
+      if (!s) return "30 / 12 / 2026";
+      const m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (m) return `${m[3].padStart(2,"0")} / ${m[2].padStart(2,"0")} / ${m[1]}`;
+      return s;
+    };
+    const downloadFile = (content, filename, mime) => {
+      const blob = new Blob(["\uFEFF" + content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    };
+    const save = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+        if ($("saveStatus")) $("saveStatus").textContent = `● متصل ✓ تم الحفظ (${now})`;
+      } catch (_) {}
+    };
+    const notify = (msg) => {
+      const d = document.createElement("div"); d.className = "toast"; d.textContent = msg;
+      $("toastWrap").appendChild(d); setTimeout(() => d.remove(), 2500);
+    };
+
+    function updateUndoBadge() {
+      if ($("undoCnt")) $("undoCnt").textContent = String(state.removedStack.length);
+    }
+
+    function applyBoxStyleToPaper() {
+      const area = $("paperPrintArea");
+      if (!area) return;
+      area.style.setProperty("--box-bg", state.boxStyle.bg || "#ffffff");
+      area.style.setProperty("--box-border-color", state.boxStyle.borderColor || "#0f172a");
+      area.style.setProperty("--box-border-style", state.boxStyle.borderStyle || "solid");
+      area.style.setProperty("--box-border-width", state.boxStyle.borderWidth || "2px");
+      area.style.setProperty("--box-radius", state.boxStyle.radius || "12px");
+    }
+
+    function renderLogos() {
+      const wrap = $("paperLogosWrap");
+      if (!wrap) return;
+      wrap.innerHTML = (state.logos || []).map((src, i) => `
+        <span class="logo-slot">
+          <img src="${src}" alt="شعار ${i+1}" />
+          <button type="button" class="btn del sm no-print" data-del-logo="${i}">✕</button>
+        </span>
+      `).join("");
+    }
+
+    function pushTextSnapshot(el, text) {
+      if (!el || !el.matches('[data-editable="1"]')) return;
+      const val = String(text ?? el.textContent ?? "");
+      const stack = textUndoMap.get(el) || [];
+      if (stack.length === 0 || stack[stack.length - 1] !== val) {
+        stack.push(val);
+        if (stack.length > 40) stack.shift();
+        textUndoMap.set(el, stack);
+      }
+      if (el.dataset.textKey) {
+        const k = el.dataset.textKey;
+        const kStack = keyUndoMap[k] || [];
+        if (kStack.length === 0 || kStack[kStack.length - 1] !== val) {
+          kStack.push(val);
+          if (kStack.length > 40) kStack.shift();
+          keyUndoMap[k] = kStack;
+        }
+        if (val.trim()) lastTextSnapshot = { key: k, text: val };
+      }
+    }
+
+    function seedEditableSnapshots() {
+      document.querySelectorAll('[data-editable="1"]').forEach(el => {
+        pushTextSnapshot(el, el.textContent);
+      });
+    }
+
+    function undoTextEdit(targetEl) {
+      const el = targetEl || lastFocusedEditable || document.activeElement?.closest?.('[data-editable="1"]');
+      if (!el || !el.matches('[data-editable="1"]')) {
+        if (lastTextSnapshot) {
+          const fallbackEl = document.querySelector(`[data-text-key="${lastTextSnapshot.key}"]`);
+          if (fallbackEl) {
+            fallbackEl.style.display = "";
+            fallbackEl.textContent = lastTextSnapshot.text;
+            state.customTexts[lastTextSnapshot.key] = lastTextSnapshot.text;
+            cleanEmptyEditableNodes();
+            save();
+            return notify("تم استرجاع النص المحذوف");
+          }
+        }
+        return notify("ضع المؤشر داخل نص قابل للتعديل أولاً");
+      }
+
+      const key = el.dataset.textKey;
+      const stack = textUndoMap.get(el) || [];
+      let prevText = null;
+
+      if (stack.length > 1) {
+        stack.pop();
+        prevText = stack[stack.length - 1];
+        textUndoMap.set(el, stack);
+      } else if (key && Array.isArray(keyUndoMap[key]) && keyUndoMap[key].length > 1) {
+        keyUndoMap[key].pop();
+        prevText = keyUndoMap[key][keyUndoMap[key].length - 1];
+      } else if (key && lastTextSnapshot && lastTextSnapshot.key === key && el.textContent !== lastTextSnapshot.text) {
+        prevText = lastTextSnapshot.text;
+      }
+
+      if (prevText === null) return notify("لا يوجد تعديل نصي سابق للتراجع");
+
+      el.style.display = "";
+      el.textContent = prevText;
+      if (key) {
+        state.customTexts[key] = prevText;
+        if (key === "mDate") {
+          state.paperMeta.date = normalizeDate(prevText);
+          if ($("pDateText")) $("pDateText").value = state.paperMeta.date;
+        }
+      }
+      cleanEmptyEditableNodes();
+      enforceLockedCredits();
+      save();
+      notify("تم استرجاع النص السابق");
+    }
+
+    function enterApp() { document.body.classList.remove("gate-only"); }
+    function backToGate() { applyFreeEditMode(false); document.body.classList.add("gate-only"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    function enforceLockedCredits() {
+      document.querySelectorAll('[data-locked-credit="1"]').forEach(el => {
+        el.textContent = CREDIT_TEXT;
+        el.contentEditable = "false";
+      });
+    }
+    function cleanEmptyEditableNodes() {
+      document.querySelectorAll("#paperPrintArea [data-editable='1']").forEach(el => {
+        el.style.display = (!el.textContent || !el.textContent.trim()) ? "none" : "";
+      });
+    }
+
+    function populateThemes() {
+      const cur = localStorage.getItem(THEME_KEY) || "theme-1";
+      $("themeSelect").innerHTML = THEME_NAMES.map((name, i) => {
+        const cls = `theme-${i + 1}`;
+        return `<option value="${cls}" ${cur === cls ? "selected" : ""}>مظهر ${i + 1}: ${name}</option>`;
+      }).join("");
+    }
+    function applyTheme(cls) {
+      document.body.className = document.body.className.replace(/\btheme-\d+\b/g, "").trim();
+      document.body.classList.add(cls);
+      localStorage.setItem(THEME_KEY, cls);
+      if ($("themeSelect")) $("themeSelect").value = cls;
+    }
+    function cycleTheme() {
+      const cur = localStorage.getItem(THEME_KEY) || "theme-1";
+      const idx = Math.max(0, THEME_NAMES.findIndex((_, i) => `theme-${i+1}` === cur));
+      const next = `theme-${((idx + 1) % THEME_NAMES.length) + 1}`;
+      applyTheme(next);
+      notify(`المظهر: ${THEME_NAMES[Number(next.split("-")[1]) - 1]}`);
+    }
+
+    function populateTemplates() {
+      $("pTemplate").innerHTML = FRAME_NAMES.map((name, i) => {
+        const cls = `tpl-${i + 1}`;
+        return `<option value="${cls}" ${state.template === cls ? "selected" : ""}>إطار ${i + 1}: ${name}</option>`;
+      }).join("");
+    }
+
+    function applyFreeEditMode(on) {
+      freeEditMode = on;
+      document.body.classList.toggle("free-edit", on);
+      $("drawerBox").classList.toggle("free-edit", on);
+      $("btnFreeEdit").classList.toggle("edit-on", on);
+      $("btnPaperEdit").textContent = on ? "✓ خروج من التعديل" : "✏️ تعديل كلي للورقة";
+      $("exitEditBar").classList.toggle("show", on);
+      document.querySelectorAll('[data-editable="1"]').forEach(el => {
+        el.contentEditable = on ? "true" : "false";
+        if (on) pushTextSnapshot(el, el.textContent);
+      });
+      cleanEmptyEditableNodes();
+      enforceLockedCredits();
+      notify(on ? "تم تفعيل التعديل الكلي (Ctrl+Z للتراجع النصي)" : "تم الخروج من التعديل");
+    }
+
+    const isTerminalStage = () => state.stage === "المرحلة الثالثة";
+    const showSeatNumber = () => isTerminalStage() || MIN_ROUNDS.includes(state.round);
+    const isMinRound = (round) => MIN_ROUNDS.includes(round);
+    const getAvailableRounds = () => !isTerminalStage() ? NON_MIN_ROUNDS : (state.track === "min" ? MIN_ROUNDS : (state.track === "non-min" ? NON_MIN_ROUNDS : [...NON_MIN_ROUNDS, ...MIN_ROUNDS]));
+    const resolveRoundForIndex = (index, trackOverride) => {
+      const track = trackOverride || state.track;
+      if (!isTerminalStage()) return NON_MIN_ROUNDS[(index - 1) % NON_MIN_ROUNDS.length];
+      if (track === "min") return MIN_ROUNDS[(index - 1) % MIN_ROUNDS.length];
+      if (track === "non-min") return NON_MIN_ROUNDS[(index - 1) % NON_MIN_ROUNDS.length];
+      const pool = [...NON_MIN_ROUNDS, ...MIN_ROUNDS];
+      return pool[(index - 1) % pool.length];
+    };
+    const getDeptLabel = () => state.branch === "الفرع الصناعي" ? state.indDept : (state.branch === "الفرع التجاري" ? (state.stage === "المرحلة الأولى" ? "مشترك (إدارة ومحاسبة)" : state.commDept) : "عام");
+    const getSubjects = () => state.branch === "الفرع التجاري" ? ((COMM_DEPT_SUBJECTS[state.commDept] && COMM_DEPT_SUBJECTS[state.commDept][state.stage]) || []) : (state.branch === "الفرع الزراعي" ? (AGRI_SUBJECTS[state.stage] || []) : [`العلوم الصناعية (${state.indDept})`, `التدريب العملي (${state.indDept})`, ...IND_COMMON]);
+
+    function buildQuestion(num) {
+      const track = state.track === "min" && !isTerminalStage() ? "non-min" : state.track;
+      const round = (track === "all" && $("mRound").dataset.userPicked !== "1")
+        ? resolveRoundForIndex(num, "all")
+        : (getAvailableRounds().includes(state.round) ? state.round : getAvailableRounds()[0]);
+      const trackType = (isTerminalStage() && isMinRound(round)) ? "min" : "non-min";
+      const dept = getDeptLabel();
+      const subj = state.subject;
+      const isMcq = num % 2 === 0;
+      const kind = isMcq ? "اختيارات" : "مقالي";
+      const key = `${state.branch}|${dept}|${state.stage}|${subj}|${trackType}|${round}|${num}`;
+      if (state.customBank && state.customBank[key]) return Object.assign({ key, num, round, trackType }, state.customBank[key]);
+
+      if (subj.includes("الرياضيات") || subj.includes("المالية")) {
+        if (!isMcq) {
+          return {
+            key, num, kind, round, trackType, mark: 10, sec: state.paperMeta.section || "أ",
+            text: `احسب التكامل المحدد ∫ من 0 إلى π/4 للدالة cos(2x) dx إذا علمت أن F(x) = (1/2) sin(2x) دالة مقابلة للدالة f(x) = cos(2x) (سؤال ${num} - ${subj}).`,
+            steps: ["الخطوة 1: تحديد الدالة المقابلة وحدود التكامل.", "الخطوة 2: F(π/4) = (1/2) sin(π/2) = 1/2.", "الخطوة 3: F(0) = (1/2) sin(0) = 0.", "الخطوة 4: الناتج = 1/2 − 0 = 1/2."],
+            ans: "1/2"
+          };
+        }
+        const c = (num % 6) + 2, total = 3 * c + 4;
+        return {
+          key, num, kind, round, trackType, mark: 10, sec: state.paperMeta.section || "أ",
+          text: `اختر الإجابة الصحيحة: قيمة المقدار ${c}x + 4 عند x = 3 هي: (أ) ${total}  (ب) ${2*c+4}  (ج) ${3*c-4}`,
+          steps: [`الخطوة 1: نعوّض x = 3.`, `الخطوة 2: ${c}×3 + 4 = ${total}.`],
+          ans: `الاختيار (أ): ${total}`
+        };
+      }
+      return {
+        key, num, kind, round, trackType, mark: 10, sec: state.paperMeta.section || "أ",
+        text: isMcq ? `اختر العبارة الأدق في مادة ${subj} (${state.stage} — ${dept}):` : `وضح بأسلوب علمي مبسّط المفهوم الأساسي رقم (${num}) في مادة ${subj} (${state.stage} — ${dept}).`,
+        steps: ["الخطوة 1: فهم المطلوب.", `الخطوة 2: ربطه بمادة ${subj}.`, "الخطوة 3: صياغة الجواب."],
+        ans: `إجابة نموذجية معتمدة لمادة ${subj} (${round}).`
+      };
+    }
+
+    function getQuestionsForExport() {
+      if (state.paper.length) return state.paper;
+      if (selectedKeys.size) return Array.from(selectedKeys).map(k => buildQuestion(Number(k.split("|").pop()) || 1));
+      return [0,1,2,3,4].map(i => buildQuestion(((state.qNum - 1 + i) % 1000) + 1));
+    }
+
+    function exportQuestionsExcel() {
+      const list = getQuestionsForExport();
+      if (window.XLSX) {
+        const rows = list.map((q, i) => ({
+          "ت": i + 1, "النوع": q.type === "table" ? "جدول" : (q.kind || "تفصيل"),
+          "الدور": q.round || "", "النص": q.type === "table" ? (q.title || "") : (q.text || ""),
+          "الخطوات": (q.steps || []).join(" | "), "الجواب": q.ans || ""
+        }));
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "الورقة");
+        XLSX.writeFile(wb, "voc-questions.xlsx");
+        return notify("تم تصدير الورقة إلى Excel (.xlsx)");
+      }
+      const rows = list.map((q, i) => `<tr><td>${i+1}</td><td>${esc(q.round||"")}</td><td>${esc(q.kind||"")}</td><td>${esc(q.text||"")}</td><td>${esc((q.steps||[]).join(" | "))}</td><td>${esc(q.ans||"")}</td></tr>`).join("");
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>ت</th><th>الدور</th><th>النوع</th><th>السؤال</th><th>الخطوات</th><th>الجواب</th></tr>${rows}</table><p>${CREDIT_TEXT}</p></body></html>`;
+      downloadFile(html, "voc-questions.xls", "application/vnd.ms-excel;charset=utf-8;");
+      notify("تم تصدير الأسئلة إلى Excel");
+    }
+
+    function exportQuestionsWord() {
+      const list = getQuestionsForExport();
+      const seatHtml = showSeatNumber() ? `<div><b>الرقم الامتحاني:</b> ....................</div>` : "";
+      const body = list.map((q, i) => {
+        if (q.type === "table") {
+          const trs = (q.rows || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+          return `<div style="margin-bottom:14px;"><b>${esc(q.title || "جدول")}</b><table border="1" cellspacing="0" cellpadding="5" width="100%">${trs}</table></div>`;
+        }
+        return `<div style="margin-bottom:14px;border:1px solid #000;padding:10px;"><b>س${i+1} (${esc(q.round||"")}):</b> ${esc(q.text||"")}<br/>${(q.steps||[]).map(s=>`<div>${esc(s)}</div>`).join("")}<div><b>الجواب النهائي:</b> ${esc(q.ans||"")}</div></div>`;
+      }).join("");
+      const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"></head><body dir="rtl"><h2>${esc(state.paperMeta.school || DEFAULT_HEADER)} — ${esc(state.subject)}</h2><div><b>المرحلة:</b> ${esc(state.stage)} | <b>الشعبة:</b> ${esc(state.paperMeta.section||"—")} ${seatHtml}</div><br/>${body}<p style="font-size:9px;color:#555;text-align:center;">${CREDIT_TEXT}</p></body></html>`;
+      downloadFile(doc, "voc-questions.doc", "application/msword;charset=utf-8;");
+      notify("تم تصدير الأسئلة إلى Word");
+    }
+
+    function exportGradesExcel() {
+      const rows = getSortedFilteredGrades();
+      const trs = rows.map((r, i) => `<tr><td>${i+1}</td><td>${esc(r.student)}</td><td>${esc(r.section)}</td><td>${esc(r.stage)}</td><td>${esc(r.subject)}</td><td>${r.season??0}</td><td>${r.finalEx??0}</td><td>${r.practical??0}</td><td>${r.total}/${r.maxTotal}</td><td>${esc(r.status)}</td></tr>`).join("");
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>ت</th><th>الطالب</th><th>الشعبة</th><th>المرحلة</th><th>المادة</th><th>السعي</th><th>النهائي</th><th>العملي</th><th>المجموع</th><th>الحالة</th></tr>${trs}</table><p>${CREDIT_TEXT}</p></body></html>`;
+      downloadFile(html, "voc-grades.xls", "application/vnd.ms-excel;charset=utf-8;");
+      notify("تم تصدير الدرجات إلى Excel");
+    }
+
+    function exportRealExcelGrades() {
+      if (!window.XLSX) return exportGradesExcel();
+      const rows = getSortedFilteredGrades().map((r, i) => ({
+        "ت": i + 1, "الطالب": r.student, "الشعبة": r.section,
+        "الفرع": r.branch, "المرحلة": r.stage, "المادة": r.subject,
+        "السعي": r.season ?? 0, "النهائي": r.finalEx ?? 0, "العملي": r.practical ?? 0,
+        "المجموع": r.total, "النهاية": r.maxTotal, "الحالة": r.status
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "سجل الدرجات");
+      XLSX.writeFile(wb, "voc-grades-real.xlsx");
+      notify("تم تصدير ملف Excel حقيقي (.xlsx)");
+    }
+
+    function exportGradesWord() {
+      const rows = getSortedFilteredGrades();
+      const trs = rows.map((r, i) => `<tr><td>${i+1}</td><td>${esc(r.student)}</td><td>${esc(r.section)}</td><td>${esc(r.subject)}</td><td>${r.total}/${r.maxTotal}</td><td>${esc(r.status)}</td></tr>`).join("");
+      const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"></head><body dir="rtl"><h2>كشف درجات — ${esc(state.subject)}</h2><table border="1" cellspacing="0" cellpadding="5" width="100%"><tr><th>ت</th><th>الطالب</th><th>الشعبة</th><th>المادة</th><th>المجموع</th><th>الحالة</th></tr>${trs}</table><p style="font-size:9px;text-align:center;">${CREDIT_TEXT}</p></body></html>`;
+      downloadFile(doc, "voc-grades.doc", "application/msword;charset=utf-8;");
+      notify("تم تصدير الدرجات إلى Word");
+    }
+
+    async function importRealExcelGrades(file) {
+      if (!window.XLSX) return notify("مكتبة Excel غير محمّلة — تحقق من الإنترنت");
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+      let added = 0;
+
+      rows.forEach((r, idx) => {
+        const student = String(r["الطالب"] || r["الاسم"] || r["student"] || r["Name"] || "").trim();
+        if (!student) return;
+        const section = String(r["الشعبة"] || r["section"] || "أ").trim() || "أ";
+        const season = Number(r["السعي"] || r["season"] || 0) || 0;
+        const finalEx = Number(r["النهائي"] || r["final"] || 0) || 0;
+        const practical = Number(r["العملي"] || r["practical"] || 0) || 0;
+        const total = (season || finalEx || practical) ? (season + finalEx + practical) : (Number(r["المجموع"] || r["total"] || 0) || 0);
+        const maxTotal = practical > 0 ? 120 : 100;
+        const passMark = practical > 0 ? 60 : 50;
+        const status = String(r["الحالة"] || r["status"] || (total >= passMark ? "ناجح" : (total >= passMark - 10 ? "مكمل" : "راسب"))).trim();
+
+        state.grades.push({
+          student, section, branch: state.branch, stage: state.stage, subject: state.subject,
+          season, finalEx, practical, total, maxTotal, status, createdAt: Date.now() + idx
+        });
+        added++;
+      });
+
+      save(); renderGradesTable();
+      notify(added ? `تمت إضافة ${added} طالب من ملف Excel الحقيقي` : "لم يتم العثور على أسماء طلاب في الملف");
+    }
+
+    async function importRealWordGrades(file) {
+      if (!window.mammoth) return notify("مكتبة Word غير محمّلة — تحقق من الإنترنت");
+      const buf = await file.arrayBuffer();
+      const res = await mammoth.extractRawText({ arrayBuffer: buf });
+      const lines = String(res.value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+
+      lines.forEach((line, idx) => {
+        if (line.includes("الطالب") && line.includes("المجموع")) return;
+        const parts = line.split(/\t|\s{2,}|\||,/).map(s => s.trim()).filter(Boolean);
+        if (parts.length < 2) return;
+        const student = parts[0];
+        const numMatches = line.match(/\d+(?:\.\d+)?/g) || [];
+        const total = numMatches.length ? Number(numMatches[numMatches.length - 1]) : 0;
+        const maxTotal = 100;
+        const status = line.includes("راسب") ? "راسب" : (line.includes("مكمل") ? "مكمل" : (total >= 50 ? "ناجح" : "راسب"));
+
+        state.grades.push({
+          student, section: parts[1] || "أ", branch: state.branch, stage: state.stage, subject: state.subject,
+          season: 0, finalEx: 0, practical: 0, total, maxTotal, status, createdAt: Date.now() + idx
+        });
+        added++;
+      });
+
+      save(); renderGradesTable();
+      notify(added ? `تمت إضافة ${added} سطر من ملف Word الحقيقي` : "تعذر استخراج درجات من ملف Word");
+    }
+
+    function copyPaperText() {
+      const list = state.paper.length ? state.paper : getQuestionsForExport();
+      const meta = `${state.paperMeta.school || DEFAULT_HEADER} | ${state.stage} | ${state.subject}`;
+      const body = list.map((q, i) => `س${i+1}: ${q.text || q.title || ""}\n${(q.steps||[]).join("\n")}\nالجواب النهائي: ${q.ans || ""}`).join("\n\n---\n\n");
+      navigator.clipboard?.writeText(`${meta}\n\n${body}\n\n${CREDIT_TEXT}`);
+      notify("تم استنساخ الورقة مع التوقيع الثابت");
+    }
+
+    function parseImportedQuestions(text) {
+      const clean = text.replace(/<[^>]+>/g, "\n");
+      const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      for (const line of lines) {
+        if (line.startsWith("ت\t") || line.startsWith("ت,")) continue;
+        const cols = line.includes("\t") ? line.split("\t") : line.split(",");
+        const qText = cols.length >= 4 ? cols[3] : cols[0];
+        if (!qText || qText.length < 4) continue;
+        const steps = cols[4] ? cols[4].split("|").map(s => s.trim()).filter(Boolean) : ["الخطوة 1: حل مستورد."];
+        const ans = cols[5] ? cols[5].trim() : "مرفق مع السؤال.";
+        state.paper.push({ type: "detail_rect", kind: cols[2] || "مقالي", round: cols[1] || state.round, trackType: "non-min", text: qText.trim(), steps, ans });
+        added++;
+      }
+      return added;
+    }
+
+    function parseImportedGrades(text) {
+      const clean = text.replace(/<[^>]+>/g, "\n");
+      const lines = clean.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      for (const line of lines) {
+        if (line.startsWith("ت\t") || line.startsWith("ت,") || line.includes("الطالب")) continue;
+        const cols = line.includes("\t") ? line.split("\t") : line.split(",");
+        const student = (cols[1] || cols[0] || "").trim();
+        if (!student) continue;
+        const total = Number(String(cols[8] || cols[4] || 50).split("/")[0]) || 50;
+        const maxTotal = Number(String(cols[8] || cols[4] || "100").split("/")[1]) || 100;
+        const status = (cols[9] || cols[5] || (total >= maxTotal * 0.5 ? "ناجح" : "راسب")).trim();
+        state.grades.push({ student, section: (cols[2] || "أ").trim(), branch: state.branch, stage: (cols[3] || state.stage).trim(), subject: (cols[4] || state.subject).trim(), season: Number(cols[5])||0, finalEx: Number(cols[6])||0, practical: Number(cols[7])||0, total, maxTotal, status, createdAt: Date.now() + added });
+        added++;
+      }
+      return added;
+    }
+
+    function applySavedTexts() {
+      document.querySelectorAll('[data-editable="1"][data-text-key]').forEach(el => {
+        const k = el.dataset.textKey;
+        if (state.customTexts && Object.prototype.hasOwnProperty.call(state.customTexts, k)) el.textContent = state.customTexts[k];
+      });
+      cleanEmptyEditableNodes();
+      enforceLockedCredits();
+    }
+
+    function renderGate() {
+      const isInd = state.branch === "الفرع الصناعي", isComm = state.branch === "الفرع التجاري";
+      $("indDeptWrap").style.display = isInd ? "block" : "none";
+      $("commDeptWrap").style.display = isComm ? "block" : "none";
+      $("commStageNote").style.display = (isComm && state.stage === "المرحلة الأولى") ? "inline-block" : "none";
+      $("indDeptSelect").innerHTML = IND_DEPTS.map(d => `<option value="${esc(d)}" ${d===state.indDept?"selected":""}>${esc(d)}</option>`).join("");
+      $("commDeptSelect").innerHTML = COMM_DEPTS.map(d => `<option value="${esc(d)}" ${d===state.commDept?"selected":""}>${esc(d)}</option>`).join("");
+
+      const terminal = isTerminalStage();
+      if (!terminal && state.track === "min") state.track = "non-min";
+      document.querySelectorAll("#trackTabs .track-btn").forEach(btn => { btn.disabled = (btn.dataset.track === "min" && !terminal); btn.classList.toggle("active", btn.dataset.track === state.track); });
+
+      const rounds = getAvailableRounds();
+      if (!rounds.includes(state.round)) state.round = rounds[0];
+      $("mRound").innerHTML = rounds.map(r => `<option value="${esc(r)}" ${r===state.round?"selected":""}>${esc(r)}</option>`).join("");
+
+      $("branchChips").innerHTML = BRANCHES.map(b => `<button type="button" class="branch-chip ${b===state.branch?"active":""}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
+      document.querySelectorAll(".stage-btn").forEach(b => b.classList.toggle("active", b.dataset.stage === state.stage));
+      const subs = getSubjects();
+      if (!subs.includes(state.subject)) state.subject = subs[0] || "";
+      $("subjBar").innerHTML = subs.map(s => `<button type="button" class="subj-chip ${s===state.subject?"active":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+
+      const trackLabel = state.track === "min" ? "وزاري" : (state.track === "non-min" ? "غير وزاري" : "الكل");
+      $("activePath").textContent = `${state.branch} — ${getDeptLabel()} ← ${state.stage} [${trackLabel}] ← ${state.subject}`;
+
+      const dateFormatted = normalizeDate(state.paperMeta.date);
+      const tpl = state.template || "tpl-1";
+      $("cfgSchool").value = state.paperMeta.school || DEFAULT_HEADER;
+      $("cfgRole").value = state.roleLabel || "مدرس مادة";
+      $("pSchool").value = state.paperMeta.school || DEFAULT_HEADER;
+      $("pSection").value = state.paperMeta.section || "";
+      $("pTime").value = state.paperMeta.time || "";
+      $("pDateText").value = dateFormatted;
+      $("pTotal").value = state.paperMeta.total || "";
+      $("pTemplate").value = tpl;
+
+      $("boxBgColor").value = state.boxStyle.bg || "#ffffff";
+      $("boxBorderColor").value = state.boxStyle.borderColor || "#0f172a";
+      $("boxBorderStyle").value = state.boxStyle.borderStyle || "solid";
+      $("boxBorderWidth").value = state.boxStyle.borderWidth || "2px";
+      $("boxRadius").value = state.boxStyle.radius || "12px";
+      applyBoxStyleToPaper();
+      renderLogos();
+
+      $("paperPrintArea").className = `paper ${tpl} ${state.hideAns ? "hide-ans" : ""}`;
+      $("pHeaderSchool").textContent = state.paperMeta.school || DEFAULT_HEADER;
+      $("pMetaBranch").textContent = `الفرع / القسم: ${state.branch} — ${getDeptLabel()}`;
+      $("pMetaStage").textContent = `المرحلة: ${state.stage}`;
+      $("pMetaSubject").textContent = `المادة: ${state.subject}`;
+      $("pMetaRound").textContent = `الدور / التصنيف: ${state.round} (${trackLabel})`;
+      $("pMetaSection").textContent = `الشعبة: ${state.paperMeta.section || "—"}`;
+      $("pMetaTime").textContent = `الوقت: ${state.paperMeta.time || "—"}`;
+      $("seatNoBox").style.display = showSeatNumber() ? "block" : "none";
+      $("pMetaDate").textContent = dateFormatted;
+      $("pMetaTotal").textContent = state.paperMeta.total || "100";
+      $("pickCnt").textContent = state.paper.length;
+      updateUndoBadge();
+      applySavedTexts();
+      seedEditableSnapshots();
+    }
+
+    function renderBank() {
+      const num = Math.max(1, Math.min(1000, Number($("mNum").value) || 1));
+      state.qNum = num; $("mNum").value = num;
+      const qSearch = ($("mSearch").value || "").trim().toLowerCase();
+      const rows = [];
+      for (let i = 0; i < 5; i++) {
+        const q = buildQuestion(((num - 1 + i) % 1000) + 1);
+        if (state.track === "min" && q.trackType !== "min") continue;
+        if (state.track === "non-min" && q.trackType !== "non-min") continue;
+        if (qSearch && !`${q.text} ${(q.steps||[]).join(" ")} ${q.ans} ${q.round}`.toLowerCase().includes(qSearch)) continue;
+        rows.push(q);
+      }
+      $("bankList").innerHTML = rows.map(q => {
+        const isMin = q.trackType === "min";
+        return `
+          <div class="q-card ${isMin ? "is-min" : ""}">
+            <div class="q-top">
+              <div class="q-tags">
+                <input type="checkbox" class="bank-chk" data-key="${esc(q.key)}" ${selectedKeys.has(q.key)?"checked":""} style="width:auto;" />
+                <span class="tag tag-num">س${q.num}</span>
+                <span class="tag ${isMin?"tag-track-min":"tag-round"}">${esc(q.round)}</span>
+                <span class="tag tag-kind">${esc(q.kind)}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn warn sm" data-edit-bank-num="${q.num}">تعديل بحرية</button>
+                <button type="button" class="btn ok sm" data-add-num="${q.num}">+ للورقة</button>
+              </div>
+            </div>
+            <div class="q-text" data-editable="1">${esc(q.text)}</div>
+            <div class="sol-box">
+              <div class="sol-title">الحل المطوّل خطوة بخطوة:</div>
+              ${(q.steps||[]).map(s=>`<div class="sol-step" data-editable="1">${esc(s)}</div>`).join("")}
+              <div class="sol-final" data-editable="1">الجواب النهائي: ${esc(q.ans)}</div>
+            </div>
+            <div class="locked-credit" data-locked-credit="1">${CREDIT_TEXT}</div>
+          </div>`;
+      }).join("") || `<div class="card">لا توجد نتائج مطابقة.</div>`;
+      if (freeEditMode) applyFreeEditMode(true);
+      enforceLockedCredits();
+    }
+
+    function renderPaperTable(tbl, i) {
+      const rows = Array.isArray(tbl.rows) ? tbl.rows : [["العمود 1","العمود 2","العمود 3"],[""," ",""]];
+      const badge = tbl.format === "excel" ? "جدول Excel" : "جدول Word";
+      return `
+        <div class="custom-table-card" data-paper-idx="${i}" draggable="true">
+          <div class="detail-rect-title">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="drag-handle no-print" title="اسحب لنقل الجدول">⠿ نقل</span>
+              <span class="tag tag-round">${badge}</span>
+              <span data-editable="1">${esc(tbl.title || badge)}</span>
+            </div>
+            <div class="q-actions no-print" style="margin:0;">
+              <button type="button" class="btn sec sm" data-move-paper="${i}|up" ${i===0?"disabled":""}>▲</button>
+              <button type="button" class="btn sec sm" data-move-paper="${i}|down" ${i===state.paper.length-1?"disabled":""}>▼</button>
+              <button type="button" class="btn del sm" data-del-paper="${i}">حذف</button>
+            </div>
+          </div>
+          <div class="custom-table-toolbar no-print">
+            <button type="button" class="btn ok sm" data-tbl-add-row="${i}">+ صف</button>
+            <button type="button" class="btn warn sm" data-tbl-del-row="${i}">- صف</button>
+            <button type="button" class="btn ok sm" data-tbl-add-col="${i}">+ عمود</button>
+            <button type="button" class="btn warn sm" data-tbl-del-col="${i}">- عمود</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <tbody>
+                ${rows.map((r, rIdx) => `<tr>${r.map((cell, cIdx) => `<td contenteditable="true" data-tbl-cell="${i}|${rIdx}|${cIdx}">${esc(cell)}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderPaper() {
+      $("pickCnt").textContent = state.paper.length;
+      updateUndoBadge();
+      if (state.gradesSheetHtml) {
+        $("paperQuestions").innerHTML = state.gradesSheetHtml;
+        $("btnDelGradesCard")?.addEventListener("click", () => {
+          state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml });
+          state.gradesSheetHtml = "";
+          save(); renderPaper(); notify("تم حذف مربع الجدول (يمكنك التراجع)");
+        });
+        if (freeEditMode) applyFreeEditMode(true);
+        cleanEmptyEditableNodes(); enforceLockedCredits();
+        return;
+      }
+      $("paperQuestions").innerHTML = state.paper.length ? state.paper.map((q, i) => {
+        if (q && q.type === "table") return renderPaperTable(q, i);
+        const isMin = q.trackType === "min" && isTerminalStage();
+        return `
+          <div class="detail-rect ${isMin?"is-min":""}" data-paper-idx="${i}" draggable="true">
+            <div class="detail-rect-title">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <span class="drag-handle no-print" title="اسحب لنقل المستطيل">⠿ نقل</span>
+                <span class="tag tag-num">مستطيل ${i+1}</span>
+                <span class="tag tag-round">${esc(q.round||"")}</span>
+              </div>
+              <div class="q-actions no-print" style="margin:0;">
+                <button type="button" class="btn sec sm" data-move-paper="${i}|up" ${i===0?"disabled":""}>▲</button>
+                <button type="button" class="btn sec sm" data-move-paper="${i}|down" ${i===state.paper.length-1?"disabled":""}>▼</button>
+                <button type="button" class="btn warn sm" data-edit-paper="${i}">تعديل</button>
+                <button type="button" class="btn del sm" data-del-paper="${i}">حذف</button>
+              </div>
+            </div>
+            <div class="q-text" data-editable="1">${esc(q.text)}</div>
+            <div class="sol-box">
+              <div class="sol-title">التفصيل:</div>
+              ${(q.steps||[]).map(s=>`<div class="sol-step" data-editable="1">${esc(s)}</div>`).join("")}
+              <div class="sol-final" data-editable="1">الخلاصة / الجواب: ${esc(q.ans||"")}</div>
+            </div>
+          </div>`;
+      }).join("") : `<div style="color:#64748b;">الورقة فارغة. اضغط «+ مستطيل تفصيل واحد (بالبداية)» أو أضف جدول Word/Excel.</div>`;
+      if (freeEditMode) applyFreeEditMode(true);
+      cleanEmptyEditableNodes();
+      enforceLockedCredits();
+    }
+
+    function openEdit(source, ref) {
+      const q = source === "bank" ? buildQuestion(ref) : state.paper[ref];
+      if (!q || q.type === "table") return;
+      editTarget = { source, ref, key: q.key };
+      $("mSec").value = q.sec || "أ"; $("mMark").value = q.mark || 10; $("mKind").value = q.kind || "مقالي";
+      $("mTxt").value = q.text || ""; $("mSteps").value = (q.steps || []).join("\n"); $("mAns").value = q.ans || "";
+      $("editModal").classList.add("open");
+    }
+
+    function calcGradeSummary() {
+      const season = Number($("gSeason").value) || 0, finalEx = Number($("gFinal").value) || 0, practical = Number($("gPractical").value) || 0;
+      const total = season + finalEx + practical, maxTotal = practical > 0 ? 120 : 100, passMark = practical > 0 ? 60 : 50;
+      const status = total >= passMark ? "ناجح" : (total >= passMark - 10 ? "مكمل" : "راسب");
+      $("gCalcPreview").textContent = `المجموع: ${total} / ${maxTotal} — ${status}`;
+      $("gStageInfo").textContent = `${state.branch} (${getDeptLabel()}) • ${state.stage} • ${state.subject}`;
+      return { season, finalEx, practical, total, maxTotal, status };
+    }
+
+    function getSortedFilteredGrades() {
+      const q = ($("gFilterSection").value || "").trim().toLowerCase(), st = $("gFilterStatus").value, sortBy = $("gSortBy").value;
+      const list = (state.grades || []).map((g, idx) => Object.assign({}, g, { _idx: idx })).filter(r => (!q || `${r.student} ${r.section} ${r.subject}`.toLowerCase().includes(q)) && (st === "all" || r.status === st));
+      list.sort((a, b) => sortBy === "score_desc" ? Number(b.total)-Number(a.total) : sortBy === "score_asc" ? Number(a.total)-Number(b.total) : sortBy === "name_asc" ? String(a.student||"").localeCompare(String(b.student||""),"ar") : sortBy === "section_asc" ? String(a.section||"").localeCompare(String(b.section||""),"ar") : Number(b.createdAt||0)-Number(a.createdAt||0));
+      return list;
+    }
+
+    function renderGradesTable() {
+      const rows = getSortedFilteredGrades();
+      const avg = rows.length ? (rows.reduce((a, b) => a + Number(b.total || 0), 0) / rows.length).toFixed(1) : "0";
+      const rate = rows.length ? Math.round((rows.filter(r => r.status === "ناجح").length / rows.length) * 100) : 0;
+      $("gSummaryBar").textContent = `العدد: ${rows.length} | المعدل: ${avg} | نسبة النجاح: ${rate}%`;
+      $("gradesTbody").innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i+1}</td><td>${esc(r.student)}</td><td>${esc(r.section)}</td><td>${esc(r.stage)} — ${esc(r.subject)}</td><td>${r.total}/${r.maxTotal}</td><td>${esc(r.status)}</td><td><button type="button" class="btn del sm" data-del-grade="${r._idx}">حذف</button></td></tr>`).join("") : `<tr><td colspan="7">لا توجد درجات مطابقة.</td></tr>`;
+    }
+
+    function printGradesSheet() {
+      const rows = getSortedFilteredGrades();
+      const avg = rows.length ? (rows.reduce((a, b) => a + Number(b.total || 0), 0) / rows.length).toFixed(1) : "0";
+      const rate = rows.length ? Math.round((rows.filter(r => r.status === "ناجح").length / rows.length) * 100) : 0;
+      $("pMetaBranch").textContent = `الفرع / القسم: ${state.branch} — ${getDeptLabel()}`;
+      $("pMetaStage").textContent = `المرحلة: ${state.stage}`;
+      $("pMetaSubject").textContent = `كشف درجات: ${state.subject}`;
+      $("pMetaRound").textContent = `عدد الطلاب: ${rows.length}`;
+      $("pMetaSection").textContent = `المعدل: ${avg}`;
+      $("pMetaTime").textContent = `نسبة النجاح: ${rate}%`;
+      state.gradesSheetHtml = `<div class="q-card"><div class="q-top"><span class="tag tag-round">جدول الدرجات</span><button type="button" class="btn del sm no-print" id="btnDelGradesCard">حذف المربع</button></div><div class="table-scroll"><table><thead><tr><th>ت</th><th>الطالب</th><th>الشعبة</th><th>السعي</th><th>النهائي</th><th>العملي</th><th>المجموع</th><th>النتيجة</th></tr></thead><tbody>${rows.length ? rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.student)}</td><td>${esc(r.section)}</td><td>${r.season??0}</td><td>${r.finalEx??0}</td><td>${r.practical??0}</td><td>${r.total}/${r.maxTotal}</td><td>${esc(r.status)}</td></tr>`).join("") : `<tr><td colspan="8">لا توجد درجات.</td></tr>`}</tbody></table></div></div>`;
+      save();
+      $("gradesModal").classList.remove("open");
+      $("paperDrawer").classList.add("open");
+      renderPaper();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === tabId));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    }
+    window.quickSelectBranch = (b) => { state.branch = b; save(); renderGate(); renderBank(); switchTab("view-home"); };
+    function renderCustomClasses() { $("customClassesList").innerHTML = (state.customClasses || []).map((c, i) => `<span class="pill-btn">${esc(c)} <b style="cursor:pointer" data-del-class="${i}">✕</b></span>`).join(""); }
+
+    function bind() {
+      populateTemplates();
+      populateThemes();
+      applyTheme(localStorage.getItem(THEME_KEY) || "theme-1");
+      $("themeSelect").onchange = e => { applyTheme(e.target.value); notify("تم تغيير المظهر"); };
+      $("btnCycleThemeSettings").onclick = cycleTheme;
+
+      $("btnBackGate").onclick = backToGate;
+      $("btnFreeEdit").onclick = () => applyFreeEditMode(!freeEditMode);
+      $("btnPaperEdit").onclick = () => applyFreeEditMode(!freeEditMode);
+      $("btnExitEdit").onclick = () => applyFreeEditMode(false);
+      $("btnUndoText").onclick = () => undoTextEdit(lastFocusedEditable);
+
+      const updateBoxStyle = () => {
+        state.boxStyle = {
+          bg: $("boxBgColor").value,
+          borderColor: $("boxBorderColor").value,
+          borderStyle: $("boxBorderStyle").value,
+          borderWidth: $("boxBorderWidth").value,
+          radius: $("boxRadius").value
+        };
+        applyBoxStyleToPaper();
+        save();
+      };
+      ["boxBgColor","boxBorderColor","boxBorderStyle","boxBorderWidth","boxRadius"].forEach(id => {
+        $(id).oninput = $(id).onchange = updateBoxStyle;
+      });
+
+      $("uploadLogoFile").onchange = e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") {
+            state.logos.push(reader.result);
+            save(); renderLogos(); notify("تمت إضافة الشعار");
+          }
+        };
+        reader.readAsDataURL(f);
+        e.target.value = "";
+      };
+      $("btnClearLogos").onclick = () => {
+        if (!state.logos.length) return notify("لا توجد شعارات لحذفها");
+        state.removedStack.push({ type: "logos", items: [...state.logos] });
+        state.logos = [];
+        save(); renderLogos(); updateUndoBadge();
+        notify("تم حذف الشعارات (يمكنك التراجع)");
+      };
+      $("paperLogosWrap").onclick = e => {
+        const btn = e.target.closest("[data-del-logo]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.delLogo);
+        const [removed] = state.logos.splice(idx, 1);
+        if (removed) state.removedStack.push({ type: "logo", index: idx, item: removed });
+        save(); renderLogos(); updateUndoBadge();
+      };
+
+      const addCustomTable = (format) => {
+        if (state.gradesSheetHtml) {
+          state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml });
+          state.gradesSheetHtml = "";
+        }
+        const tbl = {
+          type: "table", format,
+          title: format === "excel" ? "جدول بيانات Excel" : "جدول نصي Word",
+          rows: [["ت", "البيان / التفصيل", "الدرجة / القيمة", "ملاحظات"], ["1", "", "", ""], ["2", "", "", ""]]
+        };
+        state.paper.unshift(tbl);
+        save(); renderPaper(); updateUndoBadge();
+        notify(`تمت إضافة ${tbl.title} في بداية الورقة`);
+      };
+      $("btnAddWordTable").onclick = () => addCustomTable("word");
+      $("btnAddExcelTable").onclick = () => addCustomTable("excel");
+
+      document.addEventListener("focusin", e => {
+        const el = e.target.closest?.('[data-editable="1"]');
+        if (!el || !freeEditMode) return;
+        lastFocusedEditable = el;
+        pushTextSnapshot(el, el.textContent);
+      });
+
+      document.addEventListener("beforeinput", e => {
+        const el = e.target.closest?.('[data-editable="1"]');
+        if (!el || !freeEditMode) return;
+        lastFocusedEditable = el;
+        if (e.inputType && e.inputType.startsWith("delete")) pushTextSnapshot(el, el.textContent);
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!freeEditMode) return;
+        const el = e.target.closest?.('[data-editable="1"]');
+        if (!el) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+          e.preventDefault();
+          undoTextEdit(el);
+        }
+      });
+
+      document.addEventListener("input", e => {
+        const td = e.target.closest?.("[data-tbl-cell]");
+        if (td) {
+          const [pIdx, rIdx, cIdx] = td.dataset.tblCell.split("|").map(Number);
+          const item = state.paper[pIdx];
+          if (item && item.type === "table" && item.rows[rIdx]) {
+            item.rows[rIdx][cIdx] = td.textContent;
+            save();
+          }
+          return;
+        }
+        const el = e.target.closest('[data-editable="1"][data-text-key]');
+        if (!el) return;
+        const key = el.dataset.textKey;
+        const val = el.textContent;
+        if (key && Array.isArray(keyUndoMap[key])) {
+          const prev = keyUndoMap[key][keyUndoMap[key].length - 1];
+          if (prev && prev.trim() && (!val || !val.trim())) lastTextSnapshot = { key, text: prev };
+        }
+        state.customTexts[key] = val;
+        if (key === "mDate") { state.paperMeta.date = normalizeDate(val); $("pDateText").value = state.paperMeta.date; }
+        cleanEmptyEditableNodes(); save();
+      });
+
+      $("wBtnQuestions").onclick = () => { enterApp(); switchTab("view-home"); $("bankList").scrollIntoView({ behavior: "smooth" }); };
+      $("wBtnGrades").onclick = () => { enterApp(); calcGradeSummary(); renderGradesTable(); $("gradesModal").classList.add("open"); };
+      $("wBtnGuide").onclick = () => $("guideModal").classList.add("open");
+      $("wBtnTheme").onclick = cycleTheme;
+      $("btnTheme").onclick = cycleTheme;
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+
+      const openGrades = () => { calcGradeSummary(); renderGradesTable(); $("gradesModal").classList.add("open"); };
+      $("btnOpenGrades").onclick = openGrades; $("btnOpenGradesFromTab").onclick = openGrades;
+      $("btnCloseGrades").onclick = () => $("gradesModal").classList.remove("open");
+      $("btnPrintGradesSheet").onclick = printGradesSheet;
+      $("btnExportGradesExcel").onclick = exportGradesExcel;
+      $("btnExportRealXlsx").onclick = exportRealExcelGrades;
+      $("btnExportGradesWord").onclick = exportGradesWord;
+      $("btnPaperExportExcel").onclick = exportQuestionsExcel;
+      $("btnPaperExportWord").onclick = exportQuestionsWord;
+      $("btnExportQExcel").onclick = exportQuestionsExcel;
+      $("btnExportQWord").onclick = exportQuestionsWord;
+      $("btnPaperCopy").onclick = copyPaperText;
+
+      $("addRealExcelGradeFile").onchange = async e => {
+        const f = e.target.files?.[0];
+        if (f) await importRealExcelGrades(f);
+        e.target.value = "";
+      };
+      $("addRealWordGradeFile").onchange = async e => {
+        const f = e.target.files?.[0];
+        if (f) await importRealWordGrades(f);
+        e.target.value = "";
+      };
+
+      $("importQuestionsFile").onchange = async e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const added = parseImportedQuestions(await f.text());
+        save(); renderPaper(); notify(added ? `تم استيراد ${added} سؤال` : "تعذر استخراج أسئلة من الملف");
+      };
+      $("importGradesFile").onchange = async e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const added = parseImportedGrades(await f.text());
+        save(); renderGradesTable(); notify(added ? `تم استيراد ${added} طالب` : "تعذر استخراج درجات من الملف");
+      };
+
+      ["gSeason","gFinal","gPractical"].forEach(id => $(id).oninput = calcGradeSummary);
+      ["gFilterSection","gFilterStatus","gSortBy"].forEach(id => $(id).oninput = $(id).onchange = renderGradesTable);
+
+      $("btnSaveGrade").onclick = () => {
+        const student = ($("gStudent").value || "").trim(); if (!student) return notify("اكتب اسم الطالب");
+        const sum = calcGradeSummary();
+        state.grades.push({ student, section: ($("gSection").value || "أ").trim(), branch: state.branch, stage: state.stage, subject: state.subject, createdAt: Date.now(), ...sum });
+        $("gStudent").value = ""; save(); renderGradesTable(); notify("تم حفظ الدرجة");
+      };
+      $("gradesTbody").onclick = e => {
+        const del = e.target.closest("[data-del-grade]"); if (!del) return;
+        const idx = Number(del.dataset.delGrade);
+        const [removedGrade] = state.grades.splice(idx, 1);
+        if (removedGrade) {
+          state.removedStack.push({ type: "grade", index: idx, item: removedGrade });
+          updateUndoBadge();
+        }
+        save(); renderGradesTable();
+        notify("تم حذف الطالب (يمكنك التراجع من الورقة)");
+      };
+      $("btnExportGradesCsv").onclick = () => {
+        const rows = getSortedFilteredGrades();
+        const header = "ت,الطالب,الشعبة,الفرع,المرحلة,المادة,المجموع,النهاية,الحالة\n";
+        const body = rows.map((r, i) => [i+1,r.student,r.section,r.branch,r.stage,r.subject,r.total,r.maxTotal,r.status].join(",")).join("\n");
+        downloadFile(header + body + `\n\n${CREDIT_TEXT}`, "voc-grades.csv", "text/csv;charset=utf-8;");
+      };
+
+      $("btnOpenGuide").onclick = () => $("guideModal").classList.add("open");
+      $("btnCloseGuide").onclick = () => $("guideModal").classList.remove("open");
+      $("guideModal").onclick = e => {
+        if (e.target === $("guideModal")) $("guideModal").classList.remove("open");
+        const qBtn = e.target.closest("[data-q]"); if (!qBtn) return;
+        const msg = qBtn.dataset.q === "التراجع" ? "يُحفظ كل مستطيل أو جدول أو شعار أو طالب محذوف في سجل التراجع، وللنصوص زر «↩ تراجع نص» أو Ctrl+Z." : qBtn.dataset.q === "إضافة مربع" ? "اضغط «+ مستطيل تفصيل واحد (بالبداية)» لإدراج مستطيل واحد فقط." : "تبدأ المنظومة بواجهة البداية والآية القرآنية.";
+        $("guideLog").innerHTML += `<div class="msg user">${esc(qBtn.dataset.q)}</div><div class="msg bot">${esc(msg)}</div>`;
+      };
+      $("btnSendGuide").onclick = () => { const q=($("guideInput").value||"").trim(); if(!q)return; $("guideLog").innerHTML += `<div class="msg user">${esc(q)}</div><div class="msg bot">تم.</div>`; $("guideInput").value=""; };
+
+      $("branchChips").onclick = e => { const b=e.target.closest("[data-b]"); if(!b)return; state.branch=b.dataset.b; save(); renderGate(); renderBank(); };
+      $("stageTabs").onclick = e => { const b=e.target.closest("[data-stage]"); if(!b)return; state.stage=b.dataset.stage; if(!isTerminalStage() && state.track==="min") state.track="non-min"; $("mRound").dataset.userPicked="0"; save(); renderGate(); renderBank(); };
+      $("subjBar").onclick = e => { const b=e.target.closest("[data-s]"); if(!b)return; state.subject=b.dataset.s; save(); renderGate(); renderBank(); };
+      $("indDeptSelect").onchange = e => { state.indDept=e.target.value; save(); renderGate(); renderBank(); };
+      $("commDeptSelect").onchange = e => { state.commDept=e.target.value; save(); renderGate(); renderBank(); };
+      $("trackTabs").onclick = e => { const b=e.target.closest("[data-track]"); if(!b||b.disabled)return; state.track=b.dataset.track; $("mRound").dataset.userPicked="0"; save(); renderGate(); renderBank(); };
+      $("mRound").onchange = e => { state.round=e.target.value; $("mRound").dataset.userPicked="1"; save(); renderGate(); };
+      $("mSearch").oninput = renderBank;
+      $("btnMGo").onclick = renderBank;
+      $("btnPrevQ").onclick = () => { $("mNum").value = state.qNum<=1 ? 1000 : state.qNum-1; renderBank(); };
+      $("btnNextQ").onclick = () => { $("mNum").value = state.qNum>=1000 ? 1 : state.qNum+1; renderBank(); };
+      $("btnToggleWordBox").onclick = () => { const p=$("wordPanel"); p.style.display = p.style.display==="none" ? "block" : "none"; };
+
+      $("bankList").onchange = e => { const c=e.target.closest(".bank-chk"); if(!c)return; c.checked ? selectedKeys.add(c.dataset.key) : selectedKeys.delete(c.dataset.key); };
+      $("bankList").onclick = e => {
+        const ed = e.target.closest("[data-edit-bank-num]"); if (ed) return openEdit("bank", Number(ed.dataset.editBankNum));
+        const add = e.target.closest("[data-add-num]"); if (add) {
+          if (state.gradesSheetHtml) { state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml }); state.gradesSheetHtml = ""; }
+          const q = buildQuestion(Number(add.dataset.addNum)); q.type = "detail_rect";
+          state.paper.unshift(q); save(); renderPaper(); notify("تمت إضافة مستطيل واحد في بداية الورقة");
+        }
+      };
+      $("btnAddSelected").onclick = () => {
+        if(!selectedKeys.size) return notify("اختر سؤالاً أولاً");
+        if (state.gradesSheetHtml) { state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml }); state.gradesSheetHtml = ""; }
+        const items = Array.from(selectedKeys).map(k=>{ const q=buildQuestion(Number(k.split("|").pop())||1); q.type="detail_rect"; return q; });
+        state.paper.unshift(...items); save(); renderPaper(); notify("تمت إضافة المحدد في بداية الورقة");
+      };
+      $("btnCopySelected").onclick = copyPaperText;
+      $("btnSaveQ").onclick = () => {
+        const text = ($("eTxt").value||"").trim(); if(!text) return notify("اكتب السؤال");
+        const steps = ($("eSteps").value||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+        if (state.gradesSheetHtml) { state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml }); state.gradesSheetHtml = ""; }
+        state.paper.unshift({ type:"detail_rect", kind:$("eKind").value, sec:($("eSec").value||"أ").trim(), mark:Number($("eMark").value)||10, round:state.round, trackType:isTerminalStage()&&$("eTrack").value==="min"?"min":"non-min", text, steps:steps.length?steps:["الخطوة 1: حل مباشر."], ans:($("eAns").value||"").trim() });
+        $("eTxt").value=""; $("eSteps").value=""; $("eAns").value=""; save(); renderPaper(); notify("تم الحفظ والإضافة في البداية");
+      };
+
+      $("btnModalSave").onclick = () => {
+        if (!editTarget) return;
+        const updated = { sec:($("mSec").value||"أ").trim(), mark:Number($("mMark").value)||10, kind:$("mKind").value||"مقالي", text:($("mTxt").value||"").trim(), steps:($("mSteps").value||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean), ans:($("mAns").value||"").trim() };
+        if (editTarget.source === "bank") { state.customBank[editTarget.key] = updated; save(); renderBank(); notify("تم حفظ التعديل"); }
+        else { Object.assign(state.paper[editTarget.ref], updated); save(); renderPaper(); notify("تم التعديل"); }
+        $("editModal").classList.remove("open"); editTarget = null;
+      };
+      $("btnModalCancel").onclick = () => { $("editModal").classList.remove("open"); editTarget = null; };
+
+      $("btnAddCustomClass").onclick = () => { const n=($("customClassName").value||"").trim(); if(!n)return; state.customClasses.push(n); $("customClassName").value=""; save(); renderCustomClasses(); };
+      $("customClassesList").onclick = e => { const d=e.target.closest("[data-del-class]"); if(!d)return; state.customClasses.splice(Number(d.dataset.delClass),1); save(); renderCustomClasses(); };
+
+      $("btnSaveHeaderCfg").onclick = () => { state.paperMeta.school=($("cfgSchool").value||DEFAULT_HEADER).trim(); state.roleLabel=($("cfgRole").value||"مدرس مادة").trim(); save(); renderGate(); notify("تم الحفظ"); };
+      const openPaper = () => { renderGate(); renderPaper(); $("paperDrawer").classList.add("open"); };
+      $("btnOpenPaper").onclick = openPaper; $("btnOpenPaperFromTab").onclick = openPaper;
+      $("btnClosePaper").onclick = () => { applyFreeEditMode(false); $("paperDrawer").classList.remove("open"); };
+      $("btnToggleAns").onclick = () => { state.hideAns=!state.hideAns; save(); renderGate(); };
+      $("btnPrint").onclick = () => { cleanEmptyEditableNodes(); enforceLockedCredits(); window.print(); };
+
+      $("btnAddDetailRect").onclick = () => {
+        if (isAddingBox) return;
+        isAddingBox = true;
+        try {
+          if (state.gradesSheetHtml) { state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml }); state.gradesSheetHtml = ""; updateUndoBadge(); }
+          const newBox = {
+            type: "detail_rect", kind: "مقالي", sec: state.paperMeta.section || "أ", mark: 10,
+            round: state.round, trackType: isTerminalStage() && isMinRound(state.round) ? "min" : "non-min",
+            text: `تفصيل (${state.subject}) — اضغط تعديل لكتابة النص.`,
+            steps: ["الخطوة 1: اكتب التفصيل هنا."], ans: "الخلاصة."
+          };
+          state.paper.unshift(newBox);
+          save(); renderPaper(); openEdit("paper", 0);
+        } finally {
+          setTimeout(() => { isAddingBox = false; }, 120);
+        }
+      };
+
+      const clearPaper = () => {
+        if (state.gradesSheetHtml) { state.removedStack.push({ type: "grades_html", html: state.gradesSheetHtml }); state.gradesSheetHtml = ""; save(); renderPaper(); updateUndoBadge(); return notify("تم حذف مربع الجدول (يمكنك التراجع)"); }
+        if (!state.paper.length) return notify("الورقة فارغة أصلاً");
+        state.removedStack.push({ type: "paper_batch", items: [...state.paper] });
+        state.paper = []; save(); renderPaper(); updateUndoBadge(); notify("تم حذف كل المربعات (يمكنك التراجع)");
+      };
+      $("btnClearPaper").onclick = clearPaper; $("btnClearPaperTab").onclick = clearPaper;
+
+      $("btnUndoRemove").onclick = () => {
+        if (!state.removedStack.length) return notify("لا يوجد عنصر محذوف للتراجع");
+        const last = state.removedStack.pop();
+        if (last && last.type === "grades_html") state.gradesSheetHtml = last.html;
+        else if (last && last.type === "paper_batch") { state.gradesSheetHtml = ""; state.paper.push(...last.items); }
+        else if (last && last.type === "question") { state.gradesSheetHtml = ""; state.paper.splice(Math.min(last.index ?? state.paper.length, state.paper.length), 0, last.item); }
+        else if (last && last.type === "grade") { state.grades.splice(Math.min(last.index ?? state.grades.length, state.grades.length), 0, last.item); renderGradesTable(); }
+        else if (last && last.type === "logos") { state.logos.push(...last.items); renderLogos(); }
+        else if (last && last.type === "logo") { state.logos.splice(Math.min(last.index ?? state.logos.length, state.logos.length), 0, last.item); renderLogos(); }
+        else if (last) { state.gradesSheetHtml = ""; state.paper.push(last); }
+        save(); renderPaper(); updateUndoBadge(); notify("تم استرجاع العنصر المحذوف");
+      };
+
+      $("pTemplate").onchange = e => { state.template=e.target.value; save(); renderGate(); };
+      ["pSchool","pSection","pTime","pDateText","pTotal"].forEach(id => $(id).oninput = () => {
+        state.paperMeta = { school:$("pSchool").value, section:$("pSection").value, time:$("pTime").value, date:normalizeDate($("pDateText").value), total:$("pTotal").value };
+        save(); renderGate();
+      });
+
+      const pq = $("paperQuestions");
+      pq.onclick = e => {
+        const addR = e.target.closest("[data-tbl-add-row]");
+        if (addR) { const t = state.paper[Number(addR.dataset.tblAddRow)]; if (t && t.type === "table") { t.rows.push(Array((t.rows[0]||[""]).length).fill("")); save(); renderPaper(); } return; }
+        const delR = e.target.closest("[data-tbl-del-row]");
+        if (delR) { const t = state.paper[Number(delR.dataset.tblDelRow)]; if (t && t.type === "table" && t.rows.length > 1) { t.rows.pop(); save(); renderPaper(); } return; }
+        const addC = e.target.closest("[data-tbl-add-col]");
+        if (addC) { const t = state.paper[Number(addC.dataset.tblAddCol)]; if (t && t.type === "table") { t.rows.forEach(r => r.push("")); save(); renderPaper(); } return; }
+        const delC = e.target.closest("[data-tbl-del-col]");
+        if (delC) { const t = state.paper[Number(delC.dataset.tblDelCol)]; if (t && t.type === "table" && (t.rows[0]||[]).length > 1) { t.rows.forEach(r => r.pop()); save(); renderPaper(); } return; }
+        const mv = e.target.closest("[data-move-paper]");
+        if (mv) {
+          const [idxStr, dir] = mv.dataset.movePaper.split("|");
+          const idx = Number(idxStr), target = dir === "up" ? idx - 1 : idx + 1;
+          if (target < 0 || target >= state.paper.length) return;
+          const [item] = state.paper.splice(idx, 1); state.paper.splice(target, 0, item);
+          save(); renderPaper(); notify(dir === "up" ? "تم نقل المستطيل للأعلى" : "تم نقل المستطيل للأسفل"); return;
+        }
+        const ed = e.target.closest("[data-edit-paper]"); if (ed) return openEdit("paper", Number(ed.dataset.editPaper));
+        const d = e.target.closest("[data-del-paper]");
+        if (d) {
+          const idx = Number(d.dataset.delPaper), removed = state.paper.splice(idx, 1)[0];
+          if (removed) state.removedStack.push({ type: "question", index: idx, item: removed });
+          save(); renderPaper(); updateUndoBadge(); notify("تم حذف العنصر بالكامل");
+        }
+      };
+
+      pq.addEventListener("dragstart", e => { const card = e.target.closest("[data-paper-idx]"); if (!card) return; dragPaperIndex = Number(card.dataset.paperIdx); e.dataTransfer.effectAllowed = "move"; });
+      pq.addEventListener("dragover", e => { const card = e.target.closest("[data-paper-idx]"); if (!card) return; e.preventDefault(); pq.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); card.classList.add("drag-over"); });
+      pq.addEventListener("dragleave", e => { const card = e.target.closest("[data-paper-idx]"); if (card) card.classList.remove("drag-over"); });
+      pq.addEventListener("drop", e => {
+        const card = e.target.closest("[data-paper-idx]"); pq.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+        if (!card || dragPaperIndex === null) return; e.preventDefault();
+        const targetIdx = Number(card.dataset.paperIdx); if (targetIdx === dragPaperIndex) return;
+        const [item] = state.paper.splice(dragPaperIndex, 1); state.paper.splice(targetIdx, 0, item);
+        dragPaperIndex = null; save(); renderPaper(); notify("تم نقل العنصر إلى مكانه الجديد");
+      });
+      pq.addEventListener("dragend", () => { dragPaperIndex = null; pq.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); });
+
+      $("btnExportState").onclick = () => {
+        const backup = { version: "v39", exportedAt: new Date().toISOString(), theme: localStorage.getItem(THEME_KEY) || "theme-1", state };
+        downloadFile(JSON.stringify(backup, null, 2), "voc-v39-full-backup.json", "application/json;charset=utf-8;");
+        notify("تم تصدير النسخة الاحتياطية");
+      };
+      $("importBackupFile").onchange = async e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text()), payload = parsed.state ? parsed.state : parsed;
+          Object.assign(state, payload);
+          if (!Array.isArray(state.removedStack)) state.removedStack = [];
+          if (!Array.isArray(state.logos)) state.logos = [];
+          if (parsed.theme) applyTheme(parsed.theme);
+          populateTemplates(); populateThemes(); save(); renderGate(); renderBank(); renderPaper(); renderCustomClasses(); renderGradesTable();
+          notify("تم استيراد النسخة الاحتياطية");
+        } catch { notify("ملف غير صالح"); }
+      };
+      $("btnResetState").onclick = () => { if(!confirm("إعادة ضبط الإعدادات؟"))return; localStorage.removeItem(STORAGE_KEY); location.reload(); };
+    }
+
+    bind(); renderGate(); renderBank(); renderPaper(); renderCustomClasses(); cleanEmptyEditableNodes(); enforceLockedCredits(); seedEditableSnapshots();
+  })();
+  </script>
+</body>
+</html>
